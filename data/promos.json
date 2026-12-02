@@ -1,0 +1,5 @@
+[
+  { "code": "DIWALI20", "type": "percent", "value": 20, "min": 499, "used": 0, "active": true },
+  { "code": "WELCOME10", "type": "percent", "value": 10, "min": 0, "used": 0, "active": true },
+  { "code": "FLAT200", "type": "flat", "value": 200, "min": 1499, "used": 0, "active": true }
+]

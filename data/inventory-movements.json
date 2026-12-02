@@ -1,0 +1,35 @@
+[
+  {
+    "id": 3,
+    "productId": 3,
+    "type": "adjustment",
+    "qty": 5,
+    "prevStock": 3,
+    "newStock": 8,
+    "reference": "manual-1",
+    "note": "Manual restock",
+    "createdAt": "2026-12-02T11:03:36.574Z"
+  },
+  {
+    "id": 2,
+    "productId": 3,
+    "type": "refund",
+    "qty": 2,
+    "prevStock": 1,
+    "newStock": 3,
+    "reference": "TS-2026-8309",
+    "note": "Order paid → cancelled - stock restored",
+    "createdAt": "2026-12-02T11:00:43.652Z"
+  },
+  {
+    "id": 1,
+    "productId": 3,
+    "type": "sale",
+    "qty": 2,
+    "prevStock": 3,
+    "newStock": 1,
+    "reference": "TS-2026-8309",
+    "note": "Payment verified - stock deducted",
+    "createdAt": "2026-12-02T11:00:04.895Z"
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "num": "TS-2026-8309",
+    "idempotencyKey": "test-order-1",
+    "name": "Ravi",
+    "phone": "9876543210",
+    "email": "ravi@test.com",
+    "address": "123 Test St",
+    "items": [
+      {
+        "productId": 3,
+        "name": "Yellow Sapphire 5 ratti (certified)",
+        "sku": "TS-003",
+        "qty": 2,
+        "price": 6999
+      }
+    ],
+    "subtotal": 13998,
+    "discount": 0,
+    "shipping": 0,
+    "total": 13998,
+    "promo": "",
+    "paymentId": "pay_abc123",
+    "status": "cancelled",
+    "awb": "",
+    "events": [
+      {
+        "s": "Order placed",
+        "at": "2026-12-02T10:59:08.309Z"
+      },
+      {
+        "s": "Payment verified",
+        "at": "2026-12-02T11:00:04.895Z"
+      },
+      {
+        "s": "Cancelled",
+        "at": "2026-12-02T11:00:43.652Z"
+      }
+    ],
+    "createdAt": "2026-12-02T10:59:08.309Z",
+    "updatedAt": "2026-12-02T11:00:43.652Z"
+  }
+]
