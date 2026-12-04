@@ -5,6 +5,24 @@ import { useApp } from '@/lib/AppContext';
 import { Container } from '@/components/layout/Container';
 import { useState, useEffect } from 'react';
 import { money } from '@/lib/utils';
+import { TantraInquiriesTable } from '@/components/admin/TantraInquiriesTable';
+import { VastuInquiriesTable } from '@/components/admin/VastuInquiriesTable';
+import { HoodooInquiriesTable } from '@/components/admin/HoodooInquiriesTable';
+import { DemonologyInquiriesTable } from '@/components/admin/DemonologyInquiriesTable';
+
+type BookingForm = {
+  id?: number;
+  service: string;
+  dur: number;
+  date: string;
+  slot: string;
+  name: string;
+  phone: string;
+  email: string;
+  question: string;
+  amount: number;
+  status: string;
+};
 
 type ProductForm = {
   name: string;
@@ -24,7 +42,9 @@ type ProductForm = {
 
 export default function AdminPage() {
   const { products: ctxProducts, orders, bookings, leads, promos } = useApp();
+  const [inquiries, setInquiries] = useState<any[]>([]);
   const [products, setLocalProducts] = useState<any[]>([]);
+  const [localBookings, setLocalBookings] = useState<any[]>([]);
   const [tab, setTab] = useState('dashboard');
   const [form, setForm] = useState<ProductForm>({
     name: '',
@@ -47,7 +67,53 @@ export default function AdminPage() {
 
   useEffect(() => {
     loadProducts();
+    loadBookings();
+    loadInquiries();
   }, []);
+
+  async function loadInquiries() {
+    try {
+      const res = await fetch('/api/tantra-inquiries');
+      const data = await res.json();
+      setInquiries(Array.isArray(data) ? data : []);
+    } catch {
+      setInquiries([]);
+    }
+  }
+
+  // Hoodoo inquiries state
+  const [hoodooInquiries, setHoodooInquiries] = useState<any[]>([]);
+
+  useEffect(() => {
+    loadHoodooInquiries();
+  }, []);
+
+  async function loadHoodooInquiries() {
+    try {
+      const res = await fetch('/api/hoodoo-inquiries');
+      const data = await res.json();
+      setHoodooInquiries(Array.isArray(data) ? data : []);
+    } catch {
+      setHoodooInquiries([]);
+    }
+  }
+
+  // Demonology inquiries state
+  const [demonologyInquiries, setDemonologyInquiries] = useState<any[]>([]);
+
+  useEffect(() => {
+    loadDemonologyInquiries();
+  }, []);
+
+  async function loadDemonologyInquiries() {
+    try {
+      const res = await fetch('/api/demonology-inquiries');
+      const data = await res.json();
+      setDemonologyInquiries(Array.isArray(data) ? data : []);
+    } catch {
+      setDemonologyInquiries([]);
+    }
+  }
 
   async function loadProducts() {
     try {
@@ -56,6 +122,16 @@ export default function AdminPage() {
       setLocalProducts(Array.isArray(data) ? data : []);
     } catch {
       setLocalProducts(ctxProducts);
+    }
+  }
+
+  async function loadBookings() {
+    try {
+      const res = await fetch('/api/bookings');
+      const data = await res.json();
+      setLocalBookings(Array.isArray(data) ? data : []);
+    } catch {
+      // silently ignore
     }
   }
 
@@ -162,6 +238,26 @@ export default function AdminPage() {
             <div style={{ background: 'rgba(255,255,255,0.03)', borderRadius: 12, padding: 16, display: 'flex', flexDirection: 'column', gap: 6 }}>
               <div style={{ fontSize: 12, color: '#9aa3bd', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Promo Codes</div>
               <div style={{ fontSize: 26, fontWeight: 600 }}>{promos.length}</div>
+            </div>
+            <div style={{ background: 'rgba(255,255,255,0.03)', borderRadius: 12, padding: 16, display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div style={{ fontSize: 12, color: '#9aa3bd', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Bookings</div>
+              <div style={{ fontSize: 26, fontWeight: 600, color: '#c4a7dc' }}>{localBookings.length}</div>
+            </div>
+            <div style={{ background: 'rgba(255,255,255,0.03)', borderRadius: 12, padding: 16, display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div style={{ fontSize: 12, color: '#9aa3bd', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Tantra Inquiries</div>
+              <div style={{ fontSize: 26, fontWeight: 600, color: '#d9b75c' }}>{inquiries.length}</div>
+            </div>
+            <div style={{ background: 'rgba(255,255,255,0.03)', borderRadius: 12, padding: 16, display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div style={{ fontSize: 12, color: '#9aa3bd', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Vastu Inquiries</div>
+              <div style={{ fontSize: 26, fontWeight: 600, color: '#8fd6a6' }}>0</div>
+            </div>
+            <div style={{ background: 'rgba(255,255,255,0.03)', borderRadius: 12, padding: 16, display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div style={{ fontSize: 12, color: '#9aa3bd', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Hoodoo Inquiries</div>
+              <div style={{ fontSize: 26, fontWeight: 600, color: '#ffad65' }}>{hoodooInquiries.length}</div>
+            </div>
+            <div style={{ background: 'rgba(255,255,255,0.03)', borderRadius: 12, padding: 16, display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div style={{ fontSize: 12, color: '#9aa3bd', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Demonology Inquiries</div>
+              <div style={{ fontSize: 26, fontWeight: 600, color: '#89c1e4' }}>{demonologyInquiries.length}</div>
             </div>
           </div>
 
@@ -271,6 +367,83 @@ export default function AdminPage() {
               </div>
             </div>
           </div>
+
+          {/* Bookings Management */}
+          <div style={{ marginTop: 40, marginBottom: 30, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+            <h2 style={{ fontSize: 22 }}>Bookings (Astrology & Tarot)</h2>
+            <button className="btn btn-line btn-sm" onClick={() => fetch('/api/bookings').then(r => r.json()).then(b => setLocalBookings(b))}>Refresh</button>
+          </div>
+
+          <div className="glass" style={{ padding: 20, overflowX: 'auto' }}>
+            {bookings.length === 0 ? (
+              <div style={{ textAlign: 'center', padding: 40, color: '#9aa3bd' }}>
+                No bookings yet. Bookings from Tarot and Astrology pages will appear here.
+              </div>
+            ) : (
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <thead>
+                  <tr style={{ textAlign: 'left', color: '#9aa3bd', fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.1em', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                    <th style={{ padding: 10, color: '#9aa3bd' }}>ID</th>
+                    <th style={{ padding: 10 }}>Service</th>
+                    <th style={{ padding: 10 }}>Duration</th>
+                    <th style={{ padding: 10 }}>Date</th>
+                    <th style={{ padding: 10 }}>Time</th>
+                    <th style={{ padding: 10 }}>Customer</th>
+                    <th style={{ padding: 10 }}>Amount</th>
+                    <th style={{ padding: 10 }}>Status</th>
+                    <th style={{ padding: 10 }}>Created</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {localBookings.map((b: any) => (
+                    <tr key={b.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+                      <td style={{ padding: 10, fontFamily: 'monospace', fontSize: 13, color: '#c4cbd5' }}>{b.id}</td>
+                      <td style={{ padding: 10, fontWeight: 500 }}>{b.service}</td>
+                      <td style={{ padding: 10 }}>{b.dur} min</td>
+                      <td style={{ padding: 10 }}>{b.date}</td>
+                      <td style={{ padding: 10 }}>{b.slot}</td>
+                      <td style={{ padding: 10 }}>
+                        <div style={{ fontWeight: 500 }}>{b.name}</div>
+                        <div style={{ fontSize: 12, color: '#9aa3bd' }}>{b.phone}</div>
+                      </td>
+                      <td style={{ padding: 10, color: '#d9b75c', fontWeight: 600 }}>{money(b.amount)}</td>
+                      <td style={{ padding: 10 }}>
+                        <span style={{ padding: '2px 8px', borderRadius: 999, fontSize: 11, background: 'rgba(127,224,176,0.15)', color: '#7fe0b0' }}>
+                          {b.status}
+                        </span>
+                      </td>
+                      <td style={{ padding: 10, fontSize: 12, color: '#9aa3bd' }}>{new Date(b.createdAt).toLocaleDateString()}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+
+          {/* Tantra Inquiries Management */}
+          <div style={{ marginTop: 40, marginBottom: 30 }}>
+            <h2 style={{ fontSize: 22 }}>Tantra Inquiries</h2>
+          </div>
+          <TantraInquiriesTable />
+
+          {/* Vastu Inquiries Management */}
+          <div style={{ marginTop: 40, marginBottom: 30 }}>
+            <h2 style={{ fontSize: 22 }}>Vastu Inquiries</h2>
+          </div>
+          <VastuInquiriesTable />
+
+          {/* Hoodoo Inquiries Management */}
+          <div style={{ marginTop: 40, marginBottom: 30 }}>
+            <h2 style={{ fontSize: 22 }}>Hoodoo Inquiries</h2>
+          </div>
+          <HoodooInquiriesTable />
+
+          {/* Demonology Inquiries Management */}
+          <div style={{ marginTop: 40, marginBottom: 30 }}>
+            <h2 style={{ fontSize: 22 }}>Demonology Inquiries</h2>
+          </div>
+          <DemonologyInquiriesTable />
+
         </div>
       </AdminLayout>
     </section>

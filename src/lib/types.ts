@@ -24,8 +24,9 @@ export interface CartItem {
 }
 
 export interface Booking {
-  id: number;
+  id?: number;
   service: string;
+  readingType?: string;
   dur: number;
   date: string;
   slot: string;
@@ -33,9 +34,11 @@ export interface Booking {
   phone: string;
   email: string;
   question: string;
+  paymentMethod?: string;
+  paymentStatus?: string;
   amount: number;
-  status: string;
-  createdAt: string;
+  status?: string;
+  createdAt?: string;
 }
 
 export interface InventoryMovement {
@@ -110,4 +113,104 @@ export interface Content {
   note: string;
   aries: string;
   [key: string]: string;
+}
+
+export interface TantraInquiry {
+  id: number;
+  name: string;
+  email: string;
+  phone?: string;
+  interest: string;
+  message: string;
+  consent: boolean;
+  status: 'new' | 'contacted' | 'closed';
+  createdAt: string;
+}
+
+export interface VastuInquiry {
+  id: number;
+  name: string;
+  email: string;
+  phone?: string;
+  service: string;
+  propertyType: string;
+  message: string;
+  floorPlanUrl?: string;
+  floorPlanName?: string;
+  consent: boolean;
+  status: 'new' | 'contacted' | 'closed';
+  createdAt: string;
+}
+
+export interface HoodooInquiry {
+  id: number;
+  name: string;
+  email: string;
+  phone?: string;
+  interest: string;
+  message: string;
+  consent: boolean;
+  ethicsAck: boolean;
+  status: 'new' | 'contacted' | 'closed';
+  createdAt: string;
+}
+
+export interface DemonologyInquiry {
+  id: number;
+  name: string;
+  email: string;
+  phone?: string;
+  interest: string;
+  message: string;
+  consent: boolean;
+  status: 'new' | 'contacted' | 'closed';
+  createdAt: string;
+}
+
+export interface TantraContent {
+  hero: {
+    headline: string;
+    subheading: string;
+    proofLine: string;
+  };
+  whatIsTantra: {
+    paragraphs: string[];
+    keyIdeas: string[];
+  };
+  corePractices: Array<{
+    icon: string;
+    title: string;
+    description: string;
+  }>;
+  yantrasMantras: {
+    left: {
+      title: string;
+      description: string;
+      yantraSvg: string;
+    };
+    right: Array<{
+      mantra: string;
+      transliteration: string;
+      meaning: string;
+    }>;
+  };
+  howWeCanHelp: Array<{
+    title: string;
+    description: string;
+    interestValue: string;
+  }>;
+  process: Array<{
+    step: number;
+    title: string;
+    description: string;
+  }>;
+  testimonials: Array<{
+    quote: string;
+    name: string;
+    location: string;
+  }>;
+  faqs: Array<{
+    question: string;
+    answer: string;
+  }>;
 }
