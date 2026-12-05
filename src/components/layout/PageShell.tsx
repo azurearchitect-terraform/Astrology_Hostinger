@@ -32,7 +32,16 @@ export function PageShell({ children }: { children: React.ReactNode }) {
     else if (pathname.startsWith('/admin')) setCurrentPage('admin');
   }, [pathname]);
 
-  if (!mounted) return null;
+  if (!mounted) {
+    return (
+      <div className="min-h-screen bg-ink text-text selection:bg-gold/30">
+        <Header cartCount={0} />
+        <div style={{ padding: '40px 24px', maxWidth: '1320px', margin: '0 auto' }}>
+          <span className="eyebrow">Loading...</span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-ink text-text selection:bg-gold/30">

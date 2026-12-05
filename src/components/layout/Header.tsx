@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ShoppingCart, Menu, X, Moon, Sun } from 'lucide-react';
+import { ShoppingCart, Menu, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { label: 'Home', href: '/', key: 'home' },
@@ -26,6 +26,9 @@ export function Header({ cartCount }: { cartCount: number }) {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const isActive = (href: string) =>
+    pathname === href || (href !== '/' && pathname.startsWith(href));
 
   return (
     <header className={`topbar ${scrolled ? 'scrolled' : ''}`}>
@@ -51,7 +54,7 @@ export function Header({ cartCount }: { cartCount: number }) {
             <Link
               key={item.key}
               href={item.href}
-              className={`menu-link ${pathname === item.href ? 'on' : ''}`}
+              className={`menu-link ${isActive(item.href) ? 'on' : ''}`}
               onClick={() => setMobileMenuOpen(false)}
             >
               {item.label}
@@ -62,9 +65,6 @@ export function Header({ cartCount }: { cartCount: number }) {
         <div className="navr">
           <button
             className="icon-btn"
-            onClick={() => {
-              // Cart toggle handled by parent
-            }}
             aria-label="Basket"
           >
             <ShoppingCart width="19" height="19" />
@@ -82,19 +82,8 @@ export function Header({ cartCount }: { cartCount: number }) {
           </button>
         </div>
       </div>
-
-      <div className={`pathbar ${mobileMenuOpen ? 'open' : ''}`} id="pathbar">
-        {NAV_ITEMS.map((item) => (
-          <Link
-            key={item.key}
-            href={item.href}
-            className={`path-link ${pathname === item.href ? 'on' : ''}`}
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            {item.label}
-          </Link>
-        ))}
-      </div>
     </header>
   );
 }
+
+export default Header;

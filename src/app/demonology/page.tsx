@@ -358,7 +358,7 @@ function FestivalBanner() {
 // ============================================================
 // COMPONENT: Hero Section
 // ============================================================
-function HeroSection({ onInquire, onProducts }) {
+function HeroSection({ onInquire, onProducts }: { onInquire: (interest: string) => void; onProducts: () => void }) {
   return (
     <section className="hero-section">
       <div className="hero-content">
@@ -375,7 +375,7 @@ function HeroSection({ onInquire, onProducts }) {
         <div className="hero-actions">
           <button
             className="btn btn-gold"
-            onClick={onInquire}
+            onClick={() => onInquire('Educational Sessions on the History')}
           >
             Send an Inquiry
           </button>

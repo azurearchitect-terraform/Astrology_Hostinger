@@ -24,6 +24,7 @@ export async function POST(req: NextRequest) {
     const booking = {
       id: Date.now(),
       service: data.service,
+      readingType: data.readingType || '',
       dur: data.dur,
       date: data.date,
       slot: data.slot,
@@ -34,8 +35,9 @@ export async function POST(req: NextRequest) {
       birthDate: data.birthDate || '',
       birthTime: data.birthTime || '',
       birthPlace: data.birthPlace || '',
+      paymentMethod: data.paymentMethod || 'UPI',
       amount,
-      status: 'paid (demo)',
+      status: data.paymentStatus || 'paid (demo)',
       createdAt: new Date().toISOString(),
     };
 

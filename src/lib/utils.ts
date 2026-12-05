@@ -888,6 +888,92 @@ export const DEMONOLOGY_CONTENT = {
   ],
 };
 
+export const TAROT_CONTENT = {
+  hero: {
+    headline: 'Tarot Guidance for',
+    subheading: "Life's Unanswered Questions",
+    proofLine: '[X] years of Tarot practice',
+  },
+  whatIsTarot: {
+    paragraphs: [
+      'Tarot is a deck of 78 cards used for reflection, guidance, and self-discovery. Originating in 15th-century Europe as playing cards, they evolved into a tool for divination and psychological exploration by the 18th century. Today, Tarot serves as a mirror for the subconscious — revealing patterns, highlighting blind spots, and offering perspective on life\'s complexities.',
+      'Each card carries archetypal imagery rooted in centuries of human experience. The 22 Major Arcana represent life\'s great themes and turning points: The Fool\'s new beginning, The Tower\'s sudden change, The Star\'s hope renewed. The 56 Minor Arcana — across four suits (Cups, Pentacles, Swords, Wands) — reflect daily experiences, emotions, material concerns, thoughts, and actions. Together, they form a complete symbolic language for the human journey.',
+      'A Tarot reading is not fortune-telling in the deterministic sense. It does not predict a fixed future. Instead, it illuminates the energies, patterns, and potentials surrounding your question — empowering you to make more conscious choices. The cards reflect what is already present in your awareness, often bringing clarity to what you intuitively knew but couldn\'t articulate.',
+    ],
+    distinctionCard: {
+      title: 'Tarot, Oracle Cards, Psychic Reading &amp; Horoscope — Key Differences',
+      rows: [
+        { aspect: 'Structure', tarot: 'Fixed 78-card system (22 Major + 56 Minor)', oracle: 'Variable decks, no standard structure', psychic: 'No cards — intuitive/channelled info', horoscope: 'Birth chart based on planetary positions' },
+        { aspect: 'Method', tarot: 'Cards drawn, interpreted via symbolism', oracle: 'Cards drawn, interpreted via guidebook/intuition', psychic: 'Direct intuitive impressions', horoscope: 'Mathematical calculation of transits' },
+        { aspect: 'Focus', tarot: 'Archetypal patterns, psychological insight', oracle: 'Specific themes (angels, animals, affirmations)', psychic: 'Future events, messages from spirit', horoscope: 'Personality, timing, life cycles' },
+        { aspect: 'Learning Curve', tarot: 'Moderate — structured system to master', oracle: 'Low — often intuitive, guidebook-dependent', psychic: 'N/A — innate or developed ability', horoscope: 'High — requires technical study' },
+        { aspect: 'Best For', tarot: 'Deep exploration, decision-making, shadow work', oracle: 'Daily guidance, affirmation, specific topics', psychic: 'Predictions, connecting with deceased', horoscope: 'Life planning, timing, self-knowledge' },
+      ],
+    },
+  },
+  coreConcepts: [
+    { icon: 'majorArcana', title: 'Major Arcana', description: '22 cards representing life\'s major themes and archetypal journeys — from The Fool\'s beginning to The World\'s completion.' },
+    { icon: 'minorArcana', title: 'Minor Arcana', description: '56 cards across four suits reflecting daily life: Cups (emotions), Pentacles (material), Swords (thoughts), Wands (action).' },
+    { icon: 'courtCards', title: 'Court Cards', description: '16 personality archetypes — Page, Knight, Queen, King in each suit — representing people, attitudes, or developmental stages.' },
+    { icon: 'spreads', title: 'Spreads &amp; Layouts', description: 'Structured card arrangements — Celtic Cross, Three-Card, Relationship, Decision — each position adding nuance to the reading.' },
+    { icon: 'reversals', title: 'Reversals', description: 'Inverted cards indicating blocked, internalized, or delayed energy — adding depth and nuance to upright meanings.' },
+    { icon: 'elements', title: 'Elemental Associations', description: 'Cups=Water (emotion), Pentacles=Earth (material), Swords=Air (intellect), Wands=Fire (inspiration) — bridging Tarot and astrology.' },
+    { icon: 'numerology', title: 'Numerology', description: 'Numbers 1–10 (and 0) carry symbolic weight across both Arcana — cycles, completion, duality, manifestation.' },
+    { icon: 'timing', title: 'Timing &amp; Cycles', description: 'Astrological decans, zodiac correspondences, and seasonal cycles — linking cards to cosmic timing for deeper insight.' },
+  ],
+  majorArcana: [
+    { number: 0, name: 'The Fool', keywords: 'New beginnings, spontaneity, trust', element: 'Air', zodiac: 'Uranus', meaning: 'A leap of faith into the unknown. Pure potential, innocence, and the courage to begin without guarantees.' },
+    { number: 1, name: 'The Magician', keywords: 'Manifestation, skill, resourcefulness', element: 'Air', zodiac: 'Mercury', meaning: 'Mastery of the elements. You have all the tools needed — focus your will and create your reality.' },
+    { number: 2, name: 'The High Priestess', keywords: 'Intuition, mystery, inner knowing', element: 'Water', zodiac: 'Moon', meaning: 'The guardian of secrets. Listen to what lies beneath the surface — your intuition speaks in whispers.' },
+    { number: 3, name: 'The Empress', keywords: 'Abundance, nurturing, creativity', element: 'Earth', zodiac: 'Venus', meaning: 'Fertile creativity and sensual pleasure. Nurture your projects, your body, and your relationships.' },
+    { number: 4, name: 'The Emperor', keywords: 'Authority, structure, stability', element: 'Fire', zodiac: 'Aries', meaning: 'Sovereign power through discipline. Build foundations that last. Lead with clarity and order.' },
+    { number: 5, name: 'The Hierophant', keywords: 'Tradition, guidance, convention', element: 'Earth', zodiac: 'Taurus', meaning: 'Wisdom passed through lineage. Seek trusted teachers, honor tradition, find your spiritual community.' },
+    { number: 6, name: 'The Lovers', keywords: 'Union, choice, alignment', element: 'Air', zodiac: 'Gemini', meaning: 'Sacred partnership and the choices that define it. Align your values with your actions — choose consciously.' },
+    { number: 7, name: 'The Chariot', keywords: 'Willpower, victory, direction', element: 'Water', zodiac: 'Cancer', meaning: 'Triumph through focused determination. Opposing forces harnessed — steer your life with purpose.' },
+    { number: 8, name: 'Strength', keywords: 'Courage, patience, compassion', element: 'Fire', zodiac: 'Leo', meaning: 'Gentle power that tames the beast. Inner fortitude over brute force. Lead with heart, not dominance.' },
+    { number: 9, name: 'The Hermit', keywords: 'Reflection, solitude, guidance', element: 'Earth', zodiac: 'Virgo', meaning: 'The seeker\'s lantern. Withdraw to find your own light. Wisdom comes in solitude, then shared.' },
+    { number: 10, name: 'Wheel of Fortune', keywords: 'Cycles, change, destiny', element: 'Fire', zodiac: 'Jupiter', meaning: 'The turning wheel — what goes up comes down. Embrace change as the only constant. Trust the cycle.' },
+    { number: 11, name: 'Justice', keywords: 'Fairness, truth, accountability', element: 'Air', zodiac: 'Libra', meaning: 'Balance restored. Actions have consequences. Seek truth, act with integrity, accept the verdict.' },
+    { number: 12, name: 'The Hanged Man', keywords: 'Pause, surrender, perspective', element: 'Water', zodiac: 'Neptune', meaning: 'Voluntary suspension. See the world upside down. Let go to gain a higher vantage point.' },
+    { number: 13, name: 'Death', keywords: 'Transformation, endings, rebirth', element: 'Water', zodiac: 'Scorpio', meaning: 'Not literal death — radical transformation. The old must die for the new to emerge. Release and renew.' },
+    { number: 14, name: 'Temperance', keywords: 'Balance, moderation, alchemy', element: 'Fire', zodiac: 'Sagittarius', meaning: 'The art of blending opposites. Patience in integration. Find the middle path between extremes.' },
+    { number: 15, name: 'The Devil', keywords: 'Attachment, shadow, liberation', element: 'Earth', zodiac: 'Capricorn', meaning: 'Chains of your own making. Addiction, obsession, material bondage. Awareness is the key to freedom.' },
+    { number: 16, name: 'The Tower', keywords: 'Upheaval, revelation, liberation', element: 'Fire', zodiac: 'Mars', meaning: 'Lightning strikes false foundations. Sudden, necessary destruction. What remains is true.' },
+    { number: 17, name: 'The Star', keywords: 'Hope, renewal, inspiration', element: 'Air', zodiac: 'Aquarius', meaning: 'Healing waters after the storm. Guidance from above. Trust the universe — you are being led.' },
+    { number: 18, name: 'The Moon', keywords: 'Illusion, intuition, subconscious', element: 'Water', zodiac: 'Pisces', meaning: 'The realm of dreams and shadows. Not all is as it seems. Navigate by intuition, not appearances.' },
+    { number: 19, name: 'The Sun', keywords: 'Joy, success, vitality', element: 'Fire', zodiac: 'Sun', meaning: 'Radiant clarity. Childlike wonder returned. Success, warmth, and the simple joy of being alive.' },
+    { number: 20, name: 'Judgement', keywords: 'Awakening, reckoning, calling', element: 'Fire', zodiac: 'Pluto', meaning: 'The final call. Rise to your higher self. Answer the summons — your purpose awaits.' },
+    { number: 21, name: 'The World', keywords: 'Completion, wholeness, integration', element: 'Earth', zodiac: 'Saturn', meaning: 'The journey\'s end and new beginning. All parts integrated. Mastery achieved. Dance in the center.' },
+  ],
+  services: [
+    { title: 'Love &amp; Relationships', description: 'Explore emotional patterns, relationship dynamics, and possible paths forward. Gain clarity on attachment styles, communication patterns, and the energies at play in your connections.', interestValue: 'Love and Relationships', category: 'Personal' },
+    { title: 'Career &amp; Purpose', description: 'Gain perspective on professional choices, workplace challenges, and personal direction. Understand the timing and energies around career moves, opportunities, and purpose-driven work.', interestValue: 'Career and Purpose', category: 'Professional' },
+    { title: 'Personal Growth', description: 'Identify recurring patterns, inner blocks, and opportunities for development. A reading focused on self-awareness and spiritual evolution.', interestValue: 'Personal Growth', category: 'Personal' },
+    { title: 'Decision Guidance', description: 'Compare choices and understand the influences surrounding an important decision. Weigh the energies of different paths and gain clarity on what aligns with your highest good.', interestValue: 'Decision Guidance', category: 'Decision' },
+    { title: 'Year-Ahead Reading', description: 'Explore major themes, lessons, and opportunities across the coming twelve months. Understand the cosmic timing and energies that will shape your year.', interestValue: 'Year-Ahead Reading', category: 'Future' },
+    { title: 'General Energy Reading', description: 'Receive an open reading focused on the issues and energies most relevant to the present moment. Perfect when you are not sure what you need to explore.', interestValue: 'General Energy Reading', category: 'General' },
+  ],
+  process: [
+    { step: 1, title: 'Choose Your Reading', description: 'Select a reading type and duration that matches your question — from a focused 15-minute query to an in-depth 60-minute exploration.' },
+    { step: 2, title: 'Book Your Session', description: 'Provide your details, select a date and time slot, and share your focus area or question to help us prepare.' },
+    { step: 3, title: 'Secure Payment', description: 'Complete payment via UPI (Paytm, PhonePe, Google Pay) or Credit/Debit Card. Your session is confirmed upon payment.' },
+    { step: 4, title: 'Receive Guidance', description: 'Join your live video or phone session. Receive a thoughtful reading with space for questions. Follow-up notes provided afterward.' },
+  ],
+  testimonials: [
+    { quote: 'The reading was incredibly insightful — not predictive in a scary way, but deeply reflective. I left with genuine clarity on a situation I\'d been stuck on for months.', name: 'Priya S.', location: 'Mumbai, India', service: 'Career & Purpose' },
+    { quote: 'I appreciated the grounded, psychological approach. No fear-mongering, just archetypal patterns that resonated deeply. The follow-up notes were a wonderful touch.', name: 'Arjun M.', location: 'Bangalore, India', service: 'Decision Guidance' },
+    { quote: 'The year-ahead reading gave me a framework for the months to come. It wasn\'t about predicting events but understanding themes — exactly what I needed.', name: 'Kavya R.', location: 'Delhi, India', service: 'Year-Ahead Reading' },
+  ],
+  faqs: [
+    { question: 'Is Tarot fortune-telling?', answer: 'Not in the deterministic sense. Tarot doesn\'t predict a fixed future — it reflects current energies, patterns, and potentials. Think of it as a sophisticated mirror for your subconscious: it shows you what\'s already there, helping you make more conscious choices. The future remains yours to create.' },
+    { question: 'Do I need to believe in Tarot for it to work?', answer: 'No. Tarot works through archetypal symbolism and psychological projection — the same mechanisms at play in dream analysis or Rorschach tests. You only need to be open to the process of reflection. Skeptics often find the readings surprisingly relevant.' },
+    { question: 'Can Tarot predict specific events?', answer: 'Tarot reveals themes, energies, and likely trajectories — not lottery numbers or exact dates. It might show "a significant career shift in the coming season" but not "you\'ll get promoted on March 15th." The value is in the perspective gained, not predictive precision.' },
+    { question: 'What if I get a "scary" card like Death or The Tower?', answer: 'These cards rarely mean literal disaster. Death almost always signifies transformation and necessary endings. The Tower represents the collapse of false structures — painful but ultimately liberating. They\'re invitations to grow, not omens of doom. A skilled reader contextualizes them constructively.' },
+    { question: 'How often should I get a reading?', answer: 'It depends on your needs. Some seek guidance at major life transitions (quarterly or annually). Others use it for specific decisions as they arise. We recommend spacing readings at least 2–4 weeks apart for the same question — the energy needs time to unfold. Frequent readings on the same topic can create confusion.' },
+    { question: 'Can I learn Tarot myself?', answer: 'Absolutely. Tarot is a learnable system with rich resources. Start with a Rider-Waite-Smith deck and a foundational book like <em>Seventy-Eight Degrees of Wisdom</em> (Rachel Pollack) or <em>The Ultimate Guide to Tarot</em> (Liz Dean). Practice daily single-card draws. Our guidance sessions can also include mentorship for developing your own practice.' },
+  ],
+};
+
 export const LEAD_FORM_SECTIONS: Record<string, { label: string; path: string }> = {
   home: { label: 'General', path: '/' },
   astrology: { label: 'Astrology', path: '/astrology' },

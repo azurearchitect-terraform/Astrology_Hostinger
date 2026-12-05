@@ -4,7 +4,7 @@ import { useState, ReactNode } from 'react';
 import { useApp } from '@/lib/AppContext';
 import { Container } from '@/components/layout/Container';
 
-type AdminTab = 'dashboard' | 'products' | 'promos' | 'campaigns' | 'orders' | 'bookings' | 'leads' | 'content';
+type AdminTab = 'dashboard' | 'products' | 'promos' | 'campaigns' | 'orders' | 'bookings' | 'leads' | 'content' | 'tantra-inquiries';
 
 export function AdminLayout({ children }: { children: ReactNode }) {
   const [activeTab, setActiveTab] = useState<AdminTab>('dashboard');
@@ -19,6 +19,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
     { id: 'bookings', label: 'Bookings' },
     { id: 'leads', label: 'Leads' },
     { id: 'content', label: 'Content' },
+    { id: 'tantra-inquiries', label: 'Tantra Inquiries' },
   ];
 
   return (
