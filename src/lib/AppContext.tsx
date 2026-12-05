@@ -45,12 +45,15 @@ interface AppContextType {
   bookings: Booking[];
   bookSession: (data: Booking) => void;
   leads: Lead[];
+  setLeads: (l: Lead[]) => void;
   submitLead: (data: { name: string; phone: string; email: string; problem: string; section: string }) => void;
   content: Content;
+  setContent: (c: Content) => void;
   saveContent: (c: Partial<Content>) => void;
   promos: Promo[];
   setPromos: (p: Promo[]) => void;
   campaigns: Campaign[];
+  setCampaigns: (c: Campaign[]) => void;
   toast: { message: string; visible: boolean };
   setToast: Dispatch<SetStateAction<{ message: string; visible: boolean }>>;
   currentPage: string;
@@ -63,7 +66,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [products, setProducts] = useState<Product[]>(() => getStorage('products', seedProducts()));
   const [cart, setCart] = useState<CartItem[]>(() => getStorage('cart', []));
   const [promos, setPromos] = useState<Promo[]>(() => getStorage('promos', PROMO_CODES));
-  const [campaigns] = useState<Campaign[]>(() => getStorage('campaigns', CAMPAIGNS));
+  const [campaigns, setCampaigns] = useState<Campaign[]>(() => getStorage('campaigns', CAMPAIGNS));
   const [orders, setOrders] = useState<Order[]>(() => getStorage('orders', []));
   const [bookings, setBookings] = useState<Booking[]>(() => getStorage('bookings', []));
   const [leads, setLeads] = useState<Lead[]>(() => getStorage('leads', []));
@@ -216,8 +219,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const value: AppContextType = {
     products, setProducts, cart, addToCart, chg, toggleCart, cartOpen, setCartOpen,
     promoApplied, applyPromo, orders, checkout, trackOrder,
-    bookings, bookSession, leads, submitLead, content, saveContent,
-    promos, setPromos, campaigns, toast, setToast,
+    bookings, bookSession, leads, setLeads, submitLead, content, setContent, saveContent,
+    promos, setPromos, campaigns, setCampaigns, toast, setToast,
     currentPage: '', setCurrentPage: () => {},
   };
 

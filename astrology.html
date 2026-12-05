@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astrology | Cosmic Guidance - Vedic and KP Astrology Readings</title>
+<meta name="description" content="Vedic (Parashari) and KP astrology readings. Birth chart analysis, compatibility, career timing, gemstone guidance, and daily horoscope.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --ink: #05060C;
+  --royal: #1A3FCF;
+  --royal2: #3B6BFF;
+  --gold: #D9B75C;
+  --gold2: #F3DC9A;
+  --golddark: #b8923a;
+  --text: #e9ecf5;
+  --muted: #9aa3bd;
+  --line: rgba(217, 183, 92, 0.22);
+  --line2: rgba(255, 255, 255, 0.08);
+  --accent: var(--gold2);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family: Manrope, system-ui, sans-serif;
+  color: var(--text);
+  background: radial-gradient(1200px 700px at 70% -10%,rgba(26,63,207,.35),transparent 60%),
+            radial-gradient(900px 600px at 0% 100%,rgba(26,63,207,.18),transparent 60%),
+            var(--ink);
+  min-height:100vh;
+  overflow-x:hidden;
+  line-height:1.65;
+}
+h1,h2,h3,h4{
+  font-family: "Cormorant Garamond", serif;
+  font-weight:400;
+  line-height:1.1;
+}
+h1 em, h2 em{
+  font-style: italic;
+  color: var(--gold2);
+}
+a{color:inherit;text-decoration:none;cursor:pointer}
+button{font-family:inherit}
+
+/* Starfield */
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  width:100%;
+  height:100%
+}
+
+/* Container */
+.wrap{
+  position:relative;
+  z-index:1;
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 24px
+}
+
+/* Glass effect */
+.glass{
+  position:relative;
+  background: linear-gradient(150deg,rgba(26,63,207,.16),rgba(255,255,255,.03) 60%);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(243,220,154,.18);
+}
+
+/* Typography */
+.eyebrow{
+  font-size:11px;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:10px
+}
+.eyebrow::before{
+  content:"";
+  width:28px;
+  height:1px;
+  background:var(--gold)
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:14px 26px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:14px;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:.25s;
+  min-height:46px;
+}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#b8923a);
+  color:#1b1405;
+  box-shadow:0 10px 30px rgba(217,183,92,.25)
+}
+.btn-gold:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 40px rgba(217,183,92,.45)
+}
+.btn-line{
+  border-color:var(--line);
+  color:var(--text);
+  background:rgba(255,255,255,.03)
+}
+.btn-line:hover{
+  border-color:var(--gold);
+  color:var(--gold2);
+  transform:translateY(-2px)
+}
+
+.btn-sm{
+  padding:9px 16px;
+  font-size:13px;
+  min-height:38px
+}
+
+/* Top navigation */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:60;
+  background:linear-gradient(180deg,rgba(5,6,12,.94),rgba(5,6,12,.78));
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line2)
+}
+.nav{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 24px;
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-family:"Cormorant Garamond",serif;
+  font-size:24px;
+  letter-spacing:.06em;
+  color:var(--gold2)
+}
+.brand svg{color:var(--gold)}
+.menu{
+  display:flex;
+  gap:2px
+}
+.menu a{
+  padding:10px 13px;
+  font-size:13.5px;
+  font-weight:500;
+  color:var(--muted);
+  transition:.2s;
+  position:relative
+}
+.menu a:hover,.menu a.on{color:var(--gold2)}
+.menu a.on::after{
+  content:"";
+  position:absolute;
+  left:13px;
+  right:13px;
+  bottom:4px;
+  height:1px;
+  background:var(--gold)
+}
+.navr{
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+.icon-btn{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:1px solid var(--line2);
+  display:grid;
+  place-items:center;
+  color:var(--text);
+  background:none;
+  cursor:pointer;
+  position:relative
+}
+.icon-btn span{
+  position:absolute;
+  top:-3px;
+  right:-3px;
+  background:var(--gold);
+  color:#1b1405;
+  font-size:10px;
+  font-weight:700;
+  min-width:18px;
+  height:18px;
+  border-radius:999px;
+  display:grid;
+  place-items:center;
+  padding:0 4px
+}
+
+/* Path bar for mobile */
+.pathbar{
+  display:none;
+  gap:8px;
+  overflow-x:auto;
+  padding:10px 16px 12px;
+  scrollbar-width:none;
+  border-top:1px solid var(--line2)
+}
+.pathbar::-webkit-scrollbar{display:none}
+.pathbar a{
+  flex:0 0 auto;
+  padding:8px 14px;
+  border-radius:999px;
+  border:1px solid var(--line2);
+  font-size:13px;
+  color:var(--muted);
+  background:rgba(255,255,255,.03)
+}
+.pathbar a.on{border-color:var(--gold);color:var(--gold2)}
+
+.page{
+  display:none;
+  animation:fade .6s ease
+}
+.page.on{display:block}
+@keyframes fade{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
+
+/* Hero Section */
+.hero{
+  min-height:calc(100vh - 72px);
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  align-items:center;
+  gap:40px;
+  padding:40px 0 60px
+}
+.hero h1{
+  font-size:clamp(44px,6.4vw,84px);
+  margin:18px 0 20px;
+  font-weight:300
+}
+.lead{
+  font-size:17px;
+  color:var(--muted);
+  max-width:540px;
+  margin-bottom:28px
+}
+.acts{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap
+}
+.serve{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 18px;
+  margin-top:34px;
+  font-size:13px;
+  color:var(--muted)
+}
+.serve span{
+  display:inline-flex;
+  align-items:center;
+  gap:8px
+}
+.serve span::before{
+  content:"";
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--gold)
+}
+
+/* Birth Chart Visualization */
+.wheel{
+  position:relative;
+  width:min(520px,90vw);
+  aspect-ratio:1;
+  margin:0 auto;
+  display:grid;
+  place-items:center
+}
+.wheel svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%
+}
+.ring{
+  animation:spin 90s linear infinite;
+  transform-origin:50% 50%
+}
+.slow{
+  animation:spin 90s linear infinite;
+  transform-origin:50% 50%
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Sections */
+.sec{
+  padding:64px 0
+}
+.sec-h{
+  max-width:720px;
+  margin-bottom:36px
+}
+.sec-h h2{
+  font-size:clamp(32px,4.4vw,54px);
+  margin-top:14px;
+  font-weight:300
+}
+.sec-h p{
+  color:var(--muted);
+  margin-top:12px
+}
+.center{
+  text-align:center;
+  margin-left:auto;
+  margin-right:auto
+}
+
+/* Grid layouts */
+.grid{
+  display:grid;
+  gap:18px
+}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+/* Strip - Today's Sky */
+.strip{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  margin:10px 0 20px
+}
+.strip>div{
+  display:table-row;
+}
+.strip-cell{
+  display:table-cell;
+  padding:18px 20px;
+  border-right:1px solid var(--line2);
+  vertical-align:middle
+}
+.strip-cell.label{
+  width:26%
+}
+.strip-cell.value{
+  width:24%
+}
+.strip-cell.desc{
+  width:26%
+}
+.strip-cell:last-child{border-right:0}
+.strip small{
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--text);
+  display:block
+}
+.strip b{
+  font-family:"Cormorant Garamond",serif;
+  font-size:24px;
+  font-weight:500;
+  color:var(--gold2)
+}
+.strip p{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:4px
+}
+
+/* Horoscope Grid */
+.horo{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:10px
+}
+.horo div{
+  padding:16px 12px;
+  text-align:center;
+  font-size:13px;
+  color:var(--muted)
+}
+.horo b{
+  display:block;
+  font-family:"Cormorant Garamond",serif;
+  font-size:20px;
+  color:var(--gold2);
+  font-weight:500;margin-bottom:4px
+}
+
+/* Cards */
+.card{
+  padding:26px
+}
+.card h3{
+  font-size:26px;
+  margin-bottom:8px
+}
+.card p{
+  color:var(--muted);
+  font-size:14.5px
+}
+
+/* Accordion FAQs */
+.faq{
+  padding:40px
+}
+.faq details{
+  padding:18px 22px;
+  margin-bottom:10px;
+  cursor:pointer
+}
+.faq summary{
+  font-family:"Cormorant Garamond",serif;
+  font-size:22px;
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:center
+}
+.faq summary::after{
+  content:"+";
+  color:var(--gold);
+  font-size:24px
+}
+.faq details[open] summary::after{content:"-"}
+.faq details p{
+  color:var(--muted);
+  margin-top:10px;
+  font-size:14.5px
+}
+
+/* Form styling */
+.form{
+  padding:40px
+}
+.form h3{
+  font-size:32px;
+  font-weight:300;
+  margin:12px 0 6px
+}
+.form>p{
+  color:var(--muted);
+  font-size:14.5px;
+  margin-bottom:24px
+}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-bottom:14px
+}
+.field label{
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted)
+}
+input,textarea,select{
+  width:100%;
+  padding:13px 16px;
+  border-radius:14px;
+  border:1px solid var(--line2);
+  background:rgba(5,6,12,.55);
+  color:#fff;
+  font-family:Manrope,sans-serif;
+  font-size:15px;
+  outline:none;
+  transition:.2s
+}
+select option{color:#000}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 4px rgba(217,183,92,.12)
+}
+textarea{min-height:120px;resize:vertical}
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px
+}
+.check{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:10px
+}
+.check input{width:auto;margin-top:4px}
+
+/* Toast notification */
+.toast{
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%) translateY(20px);
+  padding:14px 22px;
+  border-radius:999px;
+  z-index:100;
+  opacity:0;
+  transition:.3s;
+  font-size:14px;
+  max-width:90%;
+  border-color:var(--gold)
+}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+/* Booking Widget */
+.durs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:20px
+}
+.dur{
+  padding:18px;
+  text-align:center;
+  cursor:pointer;
+  border:1px solid var(--line2);
+  border-radius:16px;
+  background:rgba(5,6,12,.45);
+  transition:.2s
+}
+.dur:hover,.dur.sel{
+  border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 10%,transparent)
+}
+.dur b{
+  display:block;
+  font-family:"Cormorant Garamond",serif;
+  font-size:28px;
+  font-weight:500
+}
+.dur small{
+  color:var(--muted);
+  font-size:12.5px
+}
+.dur .price{
+  color:var(--accent);
+  font-weight:600;
+  margin-top:6px;
+  display:block
+}
+
+.slots select,
+select{
+  width:100%;
+  padding:13px 16px;
+  border-radius:14px;
+  border:1px solid var(--line2);
+  background:rgba(5,6,12,.55);
+  color:#fff;
+  font-family:Manrope,sans-serif;
+  font-size:15px;
+  outline:none;
+  transition:.2s;
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d9b75c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 14px center;
+  background-size:16px
+}
+select:focus{border-color:var(--gold)}
+select option{background:rgba(5,6,12,.95);color:#fff}
+select option:disabled{color:var(--muted)}
+.slots select{background-position:right 14px center}
+.slots .note{font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.12em;text-transform:uppercase}
+
+.summary{
+  padding:16px 18px;
+  border-radius:14px;
+  background:rgba(5,6,12,.5);
+  border:1px solid var(--line2);
+  margin-bottom:16px;
+  font-size:14px
+}
+.summary b{color:var(--accent)}
+
+/* Star Sign Cards for Horoscope */
+.sign-card{
+  position:relative;
+  padding:20px 16px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:linear-gradient(150deg,rgba(26,63,207,.12),rgba(255,255,255,.02) 60%);
+  cursor:pointer;
+  transition:.3s
+}
+.sign-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.sign-glyph{
+  font-size:28px;
+  margin-bottom:10px
+}
+.sign-name{
+  font-family:"Cormorant Garamond",serif;
+  font-size:18px;
+  font-weight:500;
+  margin-bottom:8px
+}
+.sign-range{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:12px
+}
+.sign-reading{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.5
+}
+
+/* Expanded reading */
+.sign-card.expanded{
+  grid-column:1/span 2;
+  grid-row:span 2
+}
+.sign-expanded{
+  display:none;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid var(--line2)
+}
+.sign-card.expanded .sign-expanded{display:block}
+
+/* Timeline */
+.timeline{
+  list-style:none;
+  margin-top:20px
+}
+.timeline li{
+  display:flex;
+  gap:14px;
+  padding:12px 0 12px 20px;
+  border-left:1px solid var(--line2);
+  position:relative;
+  font-size:14px
+}
+.timeline li::before{
+  content:"";
+  position:absolute;
+  left:-6px;
+  top:18px;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--line)
+}
+.timeline li.done::before{
+  background:var(--gold);
+  box-shadow:0 0 12px var(--gold)
+}
+.timeline li.done{border-color:var(--gold)}
+
+/* Testimonials */
+.testi{
+  padding:28px;
+  font-style:italic
+}
+.testi q{
+  font-family:"Cormorant Garamond",serif;
+  font-size:21px;
+  line-height:1.4;
+  display:block;
+  margin-bottom:16px
+}
+.testi b{
+  font-size:13px;
+  display:block
+}
+.testi small{
+  color:var(--muted);
+  font-size:12px
+}
+
+/* Footer */
+footer{
+  position:relative;
+  z-index:1;
+  margin-top:40px;
+  padding:60px 24px 28px;
+  border-top:1px solid var(--line2);
+  background:rgba(5,6,12,.7)
+}
+.fg{
+  max-width:1200px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:30px;
+  font-size:14px
+}
+.fg h4{
+  font-family:Manrope,sans-serif;
+  font-size:12px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:14px
+}
+.fg a{
+  display:block;
+  color:var(--muted);
+  margin-bottom:8px
+}
+.fg a:hover{color:var(--gold2)}
+.disc{
+  max-width:1200px;
+  margin:34px auto 0;
+  font-size:12px;
+  color:var(--muted);
+  border-top:1px solid var(--line2);
+  padding-top:18px
+}
+
+/* Gemstone Guide - Grid of 9 tiles */
+.gemstone-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px
+}
+.gemstone-tile{
+  padding:20px;
+  text-align:center;
+  cursor:pointer
+}
+.gemstone-color{
+  width:48px;
+  height:48px;
+  margin:0 auto 12px;
+  border-radius:50%;
+  background:var(--gold2)
+}
+.gemstone-name{
+  font-family:"Cormorant Garamond",serif;
+  font-size:16px;
+  font-weight:500;
+  margin-bottom:10px
+}
+.gemstone-metal{
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:6px
+}
+.gemstone-finger{
+  font-size:13px;
+  color:var(--muted)
+}
+
+/* Compatibility Checker */
+.compatibility{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px
+  align-items:center
+}
+.compatibility select{
+  padding:12px 16px;
+  font-size:15px
+}
+.compatibility .check-btn{
+  padding:12px 20px;
+  font-size:14px
+}
+
+/* Star rating */
+.stars{
+  display:flex;
+  gap:4px;
+  margin:12px 0
+}
+.star{
+  width:20px;
+  height:20px;
+  fill:var(--gold);
+  stroke:var(--gold)
+}
+
+/* Doshas */
+.dosha-card{
+  padding:22px 24px
+}
+.dosha-card h3{
+  font-size:20px;
+  margin-bottom:12px
+}
+.dosha-card p{
+  font-size:14px;
+  color:var(--muted);
+  margin-bottom:8px
+  line-height:1.6
+}
+.dosha-note{
+  padding:16px 20px;
+  border-left:2px solid var(--gold);
+  font-size:14px;
+  color:var(--muted);
+  background:rgba(217,183,92,.05)
+}
+
+/* Responsive */
+@media (max-width:1060px){
+  .menu{display:none}
+  .pathbar{display:flex}
+  .hero{min-height:auto;padding:30px 0 50px}
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .strip>div{border-bottom:1px solid var(--line2)}
+  .strip>div:nth-child(2n){border-right:0}
+  .horo{grid-template-columns:repeat(3,1fr)}
+  .gemstone-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .hero{grid-template-columns:1fr}
+  .hero h1{font-size:44px}
+  .strip{grid-template-columns:1fr}
+  .form,.quiz,.booking{padding:24px}
+  .sign-card.expanded{grid-column:1;grid-row:span 1}
+  .horo{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+/* Reduced motion for starfield */
+@media (prefers-reduced-motion: reduce){
+  #stars canvas{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<header class="topbar">
+  <div class="nav">
+    <a class="brand" onclick="go('home')">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+      Cosmic Guidance
+    </a>
+    <nav class="menu">
+      <a data-p="home" onclick="go('home')">Home</a>
+      <a data-p="astrology" onclick="go('astrology')" class="on">Astrology</a>
+      <a data-p="tarot" onclick="go('tarot')">Tarot</a>
+      <a data-p="vastu" onclick="go('vastu')">Vastu</a>
+      <a data-p="tantra" onclick="go('tantra')">Tantra</a>
+      <a data-p="hoodoo" onclick="go('hoodoo')">Hoodoo</a>
+      <a data-p="demonology" onclick="go('demonology')">Demonology</a>
+      <a data-p="shop" onclick="go('shop')">Sacred objects</a>
+    </nav>
+    <div class="navr">
+      <button class="icon-btn" onclick="toggleCart()" aria-label="Basket">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>
+        <span id="cart-count">0</span>
+      </button>
+      <a class="btn btn-gold btn-sm" onclick="scrollToId('book-astro')">Book a reading</a>
+    </div>
+  </div>
+  <div class="pathbar" id="pathbar">
+    <a data-p="home" onclick="go('home')">Home</a>
+    <a data-p="astrology" onclick="go('astrology')" class="on">Astrology</a>
+    <a data-p="tarot" onclick="go('tarot')">Tarot</a>
+    <a data-p="vastu" onclick="go('vastu')">Vastu</a>
+    <a data-p="tantra" onclick="go('tantra')">Tantra</a>
+    <a data-p="hoodoo" onclick="go('hoodoo')">Hoodoo</a>
+    <a data-p="demonology" onclick="go('demonology')">Demonology</a>
+    <a data-p="shop" onclick="go('shop')">Sacred objects</a>
+    <a data-p="track" onclick="go('track')">Track order</a>
+    <a data-p="admin" onclick="go('admin')">Admin</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- SECTION: hero -->
+<section class="page on" id="p-astrology">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Astrology · Vedic and KP</span>
+      <h1>Your birth chart is a map. <em>I read it with you.</em></h1>
+      <p class="lead">Vedic (Parashari) and KP systems. Readings in English and Hindi. Clear timelines, honest remedies, nothing sold on fear.</p>
+      <div class="acts">
+        <a class="btn btn-gold" onclick="scrollToId('book-astro')">Book a reading</a>
+        <a class="btn btn-line" onclick="scrollToId('consult-astrology')">Ask first, free</a>
+      </div>
+      <div class="serve">
+        <span>12 years · 4,000+ charts read · written notes after every session</span>
+      </div>
+    </div>
+    <div class="wheel">
+      <svg viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width=".7">
+        <!-- Outer ring with zodiac glyphs -->
+        <g id="astro-glyphs"></g>
+        <!-- Outer ring -->
+        <circle cx="200" cy="200" r="186" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>
+        <!-- Inner diamond (houses) -->
+        <path d="M200 30L340 200L200 370L60 200Z" stroke-width="1.5" opacity=".4"/>
+        <!-- House circles -->
+        <circle cx="200" cy="60" r="8" fill="var(--gold)" opacity=".3"/>
+        <circle cx="280" cy="90" r="8" fill="var(--gold)" opacity=".3"/>
+        <circle cx="340" cy="150" r="8" fill="var(--gold)" opacity=".3"/>
+        <circle cx="340" cy="250" r="8" fill="var(--gold)" opacity=".3"/>
+        <circle cx="280" cy="310" r="8" fill="var(--gold)" opacity=".3"/>
+        <circle cx="200" cy="340" r="8" fill="var(--gold)" opacity=".3"/>
+        <circle cx="120" cy="310" r="8" fill="var(--gold)" opacity=".3"/>
+        <circle cx="60" cy="250" r="8" fill="var(--gold)" opacity=".3"/>
+        <circle cx="60" cy="150" r="8" fill="var(--gold)" opacity=".3"/>
+        <circle cx="120" cy="90" r="8" fill="var(--gold)" opacity=".3"/>
+        <!-- Current Moon and Sun signs with glow -->
+        <circle cx="200" cy="80" r="16" fill="none" stroke="var(--gold2)" stroke-width="2" filter="drop-shadow(0 0 8px rgba(243,220,154,.55))"/>
+        <g id="sun-glyph" style="color:var(--gold2)"></g>
+        <g id="moon-glyph" style="color:var(--gold)"></g>
+        <!-- Center point -->
+        <circle cx="200" cy="200" r="6" fill="var(--gold2)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: today-sky -->
+<section class="sec" style="padding-top:0">
+  <div class="strip">
+    <div>
+      <div class="strip-cell label"><small>Tithi</small></div>
+      <div class="strip-cell value"><b id="sky-tithi">Shukla Paksha 15</b></div>
+    </div>
+    <div>
+      <div class="strip-cell desc" style="grid-column:1/-1">Preserving moon's waxing phase</div>
+    </div>
+    <div>
+      <div class="strip-cell label"><small>Nakshatra</small></div>
+      <div class="strip-cell value"><b id="sky-nakshatra">Purva Bhadrapada</b></div>
+    </div>
+    <div>
+      <div class="strip-cell desc" style="grid-column:1/-1">Transformation through adversity</div>
+    </div>
+    <div>
+      <div class="strip-cell label"><small>Moon sign</small></div>
+      <div class="strip-cell value"><b id="sky-moon">Taurus <span style="font-size:20px;vertical-align:middle">♉</span></b></div>
+    </div>
+    <div>
+      <div class="strip-cell desc" style="grid-column:1/-1">Grounding energy, steady progress</div>
+    </div>
+    <div>
+      <div class="strip-cell label"><small>Sun sign</small></div>
+      <div class="strip-cell value"><b id="sky-sun">Scorpio <span style="font-size:20px;vertical-align:middle">♏</span></b></div>
+    </div>
+    <div>
+      <div class="strip-cell desc" style="grid-column:1/-1">Intense focus, emotional depth</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: daily-horoscope -->
+<section class="sec">
+  <div class="sec-h">
+    <span class="eyebrow">Today</span>
+    <h2>Daily horoscope</h2>
+    <p>Practical guidance for each sign. Tabbed by period.</p>
+    <div style="display:flex;gap:12px;margin:16px 0">
+      <button class="btn btn-line" onclick="setPeriod('daily')" id="btn-daily">Daily</button>
+      <button class="btn btn-line" onclick="setPeriod('weekly')" id="btn-weekly">Weekly</button>
+      <button class="btn btn-line" onclick="setPeriod('monthly')" id="btn-monthly">Monthly</button>
+    </div>
+  </div>
+  <div class="grid g4" id="horoscope-grid">
+    <!-- 12 sign cards will be populated by JS -->
+  </div>
+</section>
+
+<!-- SECTION: what-i-read -->
+<section class="sec">
+  <div class="sec-h">
+    <span class="eyebrow">What I read</span>
+    <h2>Six kinds of <em>questions</em></h2>
+  </div>
+  <div class="grid g3">
+    <div class="glass card">
+      <div style="width:48px;height:48px;margin-bottom:16px;display:inline-flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);border-radius:50%;background:color-mix(in srgb,var(--gold) 8%,transparent)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+      </div>
+      <h3>Birth chart analysis</h3>
+      <p>Strengths, current dasha, and next 12 months of timing. Written notes included.</p>
+      <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Best in: 30 min</span>
+    </div>
+    <div class="glass card">
+      <div style="width:48px;height:48px;margin-bottom:16px;display:inline-flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);border-radius:50%;background:color-mix(in srgb,var(--gold) 8%,transparent)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M12 21.5L6 15.5L12 9.5L18 15.5Z"/><path d="M17 8v8M7 8v8"/><path d="M12 12v8"/><text x="12" y="17" text-anchor="middle" font-size="12" fill="var(--gold)">♈♉♊♋♌♍♎♏♐♑♒♓</text>"/></div>
+      <h3>Kundli Milan</h3>
+      <p>Compatibility beyond the 36 gunas: temperament, timing, dosha checks, and match quality.</p>
+      <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted">Best in: 60 min</span>
+    </div>
+    <div class="glass card">
+      <div style="width:48px;height:48px;margin-bottom:16px;display:inline-flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);border-radius:50%;background:color-mix(in srgb,var(--gold) 8%,transparent)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M12 3v18"/><path d="M3 12h18"/><path d="M7 7l10 10"/><path d="M17 7l-10 10"/></svg>
+      </div>
+      <h3>Career and finance timing</h3>
+      <p>When to switch, start, invest, or wait. Transit-based guidance for professional moves.</p>
+      <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Best in: 30 min</span>
+    </div>
+    <div class="glass card">
+      <div style="width:48px;height:48px;margin-bottom:16px;display:inline-flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);border-radius:50%;background:color-mix(in srgb,var(--gold) 8%,transparent)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M12 5v14"/><path d="M8 12h8"/><rect x="4" y="2" width="16" height="4" rx="1"/><path d="M4 18c0 2 2 4 8 4s8-2 8-4v-2"/></svg>
+      </div>
+      <h3>Muhurat selection</h3>
+      <p>Auspicious times for marriage, griha pravesh, business launch, or major decisions.</p>
+      <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Best in: 15 min</span>
+    </div>
+    <div class="glass card">
+      <div style="width:48px;height:48px;margin-bottom:16px;display:inline-flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);border-radius:50%;background:color-mix(in srgb,var(--gold) 8%,transparent)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/><path d="M12 8v8"/><path d="M8 8h8"/><path d="M8 16h8"/></svg>
+      </div>
+      <h3>Gemstone guidance</h3>
+      <p>Which stone, which finger, which day. Linked to the shop for certified stones.</p>
+      <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Best in: 15 min</span>
+    </div>
+    <div class="glass card">
+      <div style="width:48px;height:48px;margin-bottom:16px;display:inline-flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);border-radius:50%;background:color-mix(in srgb,var(--gold) 8%,transparent)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v6l2 2"/><path d="M12 14h.01"/><path d="M8 16h8"/><path d="M4 12h16"/></svg>
+      </div>
+      <h3>Health indications</h3>
+      <p>Chart indications only. Always consult a doctor for medical matters. I provide pointers, not diagnoses.</p>
+      <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Best in: 30 min</span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: compatibility -->
+<section class="sec">
+  <div class="sec-h">
+    <span class="eyebrow">Compatibility</span>
+    <h2>How do two charts meet?</h2>
+    <p>Birth-details-based Kundli Milan — enter both dates, times and places.</p>
+    <div class="glass" style="padding:24px;max-width:800px;margin:0 auto">
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px">
+        <div>
+          <label style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px">Person A</label>
+          <input id="comp-a-name" placeholder="Name" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(5,6,12,.55);color:#fff;font-size:14px;margin-bottom:10px">
+          <input id="comp-a-dob" type="date" placeholder="Date of birth" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(5,6,12,.55);color:#fff;font-size:14px;margin-bottom:10px">
+          <input id="comp-a-tob" type="time" placeholder="Time of birth" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(5,6,12,.55);color:#fff;font-size:14px;margin-bottom:10px">
+          <input id="comp-a-place" placeholder="Place of birth (city, country)" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(5,6,12,.55);color:#fff;font-size:14px">
+        </div>
+        <div>
+          <label style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px">Person B</label>
+          <input id="comp-b-name" placeholder="Name" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(5,6,12,.55);color:#fff;font-size:14px;margin-bottom:10px">
+          <input id="comp-b-dob" type="date" placeholder="Date of birth" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(5,6,12,.55);color:#fff;font-size:14px;margin-bottom:10px">
+          <input id="comp-b-tob" type="time" placeholder="Time of birth" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(5,6,12,.55);color:#fff;font-size:14px;margin-bottom:10px">
+          <input id="comp-b-place" placeholder="Place of birth (city, country)" style="width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(5,6,12,.55);color:#fff;font-size:14px">
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="checkCompatibility()" style="margin-top:20px;width:100%">Check Kundli Milan</button>
+
+      <div id="compatibility-result" style="display:none;margin-top:20px;padding:20px;border-radius:14px;background:rgba(217,183,92,0.08);border:1px solid var(--line2);text-align:center">
+        <div style="font-size:44px;margin-bottom:10px" id="comp-stars"></div>
+        <p style="font-size:16px;color:var(--text);margin-bottom:6px" id="comp-names"></p>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:6px" id="comp-details"></p>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6" id="comp-harmony"></p>
+        <p style="font-size:11px;color:var(--muted);margin-top:12px;font-style:italic">Demo calculation. A full Kundli Milan reading uses exact planetary positions, dashas, and dosha analysis from complete birth charts.</p>
+        <a class="btn btn-line btn-sm" style="margin-top:12px" onclick="scrollToId('book-astro')">Book Kundli Milan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: planets-houses -->
+<section class="sec">
+  <div class="sec-h">
+    <span class="eyebrow">Education</span>
+    <h2>Planets and Houses</h2>
+    <p>Understanding the grahas (planets) and their placement in the 12 houses.</p>
+  </div>
+  <div class="grid g2" style="gap:24px">
+    <div class="glass" style="padding:24px">
+      <h3 style="font-size:22px;margin-bottom:16px">The Nine Grahas</h3>
+      <details class="faq">
+        <summary>Sun (Surya) - The Self</summary>
+        <p>What it means: Identity, authority, vitality, and life purpose. Strong placement brings confidence and leadership; weak placement may indicate challenges with self-expression.</p>
+      </details>
+      <details class="faq">
+        <summary>Moon (Chandra) - The Mind</summary>
+        <p>What it means: Emotions, intuition, motherhood, and inner needs. Strong placement brings emotional stability; weak placement may indicate mood fluctuations.</p>
+      </details>
+      <details class="faq">
+        <summary>Mars (Mangal) - The Warrior</summary>
+        <p>What it means: Energy, courage, action, and anger. Strong placement brings drive and initiative; weak placement may indicate sluggishness or aggression.</p>
+      </details>
+      <details class="faq">
+        <summary>Mercury (Budh) - The Messenger</summary>
+        <p>What it means: Communication, intellect, learning, and commerce. Strong placement brings clear thinking; weak placement may indicate confusion or scattered thoughts.</p>
+      </details>
+      <details class="faq">
+        <summary>Jupiter (Brihaspati) - The Teacher</summary>
+        <p>What it means: Wisdom, expansion, faith, and teaching. Strong placement brings vision and growth; weak placement may indicate over-indulgence.</p>
+      </details>
+      <details class="faq">
+        <summary>Venus (Shukra) - The Lover</summary>
+        <p>What it means: Love, beauty, art, and values. Strong placement brings charm and harmony; weak placement may indicate attraction to drama.</p>
+      </details>
+      <details class="faq">
+        <summary>Saturn (Shani) - The Disciplinarian</summary>
+        <p>What it means: Discipline, responsibility, karma, and time. Strong placement brings endurance; weak placement may indicate fear or hesitation.</p>
+      </details>
+      <details class="faq">
+        <summary>Rahu - The North Node</summary>
+        <p>What it means: Desire, attachment, and material ambition. Strong placement brings material success; weak placement indicates lack of direction.</p>
+      </details>
+      <details class="faq">
+        <summary>Ketu - The South Node</summary>
+        <p>What it means: Spirituality, detachment, and past-life karma. Strong placement brings spiritual insight; weak placement may indicate lack of purpose.</p>
+      </details>
+    </div>
+    <div class="glass" style="padding:24px">
+      <h3 style="font-size:22px;margin-bottom:16px">The 12 Houses</h3>
+      <details class="faq">
+        <summary>1st House - Person</summary>
+        <p>Your physical appearance, personality, and how others perceive you. The lens through which you experience life.</p>
+      </details>
+      <details class="faq">
+        <summary>2nd House - Possessions</summary>
+        <p>Resources, values, family background, and speech. What you own and what you value.</p>
+      </details>
+      <details class="faq">
+        <summary>3rd House - Communication</summary>
+        <p>Siblings, local travel, learning, and short messages. How you express yourself locally.</p>
+      </details>
+      <details class="faq">
+        <summary>4th House - Home</summary>
+        <p>Mother, homeland, emotional foundation. The inner sanctuary of your life.</p>
+      </details>
+      <details class="faq">
+        <summary>5th House - Creativity</summary>
+        <p>Children, romance, creative expression, and games. Your inner joy and playful nature.</p>
+      </details>
+      <details class="faq">
+        <summary>6th House - Service</summary>
+        <p>Health, daily routines, coworkers, and service. How you contribute through work.</p>
+      </details>
+      <details class="faq">
+        <summary>7th House - Partnership</summary>
+        <p>Marriage, business partners, open enemies. How you relate one-to-one.</p>
+      </details>
+      <details class="faq">
+        <summary>8th House - Transformation</summary>
+        <p>Shared resources, death, psychology, and deep change. What transforms you through others.</p>
+      </details>
+      <details class="faq">
+        <summary>9th House - Philosophy</summary>
+        <p>Travel, higher learning, philosophy, and father. Your quest for meaning.</p>
+      </details>
+      <details class="faq">
+        <summary>10th House - Career</summary>
+        <p>Profession, reputation, father, and life goals. Your outer expression in the world.</p>
+      </details>
+      <details class="faq">
+        <summary>11th House - Friends</summary>
+        <p>Friends, groups, hopes, and future gains. Your network and aspirations.</p>
+      </details>
+      <details class="faq">
+        <summary>12th House - Spirituality</summary>
+        <p>Isolation, spirituality, secrets, and hidden enemies. Your inner retreat and karmic past.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: free-kundli -->
+<section class="sec" id="free-kundli">
+  <div class="sec-h center">
+    <span class="eyebrow">Free Kundli</span>
+    <h2>Generate Your Birth Chart</h2>
+    <p>Get your basic Vedic birth chart with planetary positions, houses, and nakshatra details.</p>
+  </div>
+  <div class="glass" style="padding:24px;max-width:700px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:1fr;gap:14px">
+      <input id="kundli-name" placeholder="Your Name" style="width:100%;padding:12px 16px;border-radius:14px;border:1px solid var(--line2);background:rgba(5,6,12,.55);color:#fff;font-size:15px;margin-bottom:4px">
+      <input id="kundli-dob" type="date" placeholder="Date of Birth" style="width:100%;padding:12px 16px;border-radius:14px;border:1px solid var(--line2);background:rgba(5,6,12,.55);color:#fff;font-size:15px;margin-bottom:4px">
+      <input id="kundli-tob" type="time" placeholder="Time of Birth" style="width:100%;padding:12px 16px;border-radius:14px;border:1px solid var(--line2);background:rgba(5,6,12,.55);color:#fff;font-size:15px;margin-bottom:4px">
+      <input id="kundli-place" placeholder="Place of Birth (City, Country)" style="width:100%;padding:12px 16px;border-radius:14px;border:1px solid var(--line2);background:rgba(5,6,12,.55);color:#fff;font-size:15px">
+    </div>
+    <button class="btn btn-gold" onclick="generateKundli()" style="margin-top:16px;width:100%">Generate Kundli</button>
+
+    <div id="kundli-result" style="display:none;margin-top:24px;padding:20px;border-radius:16px;background:rgba(217,183,92,0.08);border:1px solid var(--line2)">
+      <div style="margin-bottom:16px">
+        <div style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Native</div>
+        <div id="kundli-native-name" style="font-size:16px;color:var(--text);font-weight:600"></div>
+        <div id="kundli-native-details" style="font-size:12px;color:var(--muted)"></div>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <div style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Ascendant (Lagna)</div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div id="kundli-asc-glyph" style="font-size:32px"></div>
+          <div id="kundli-asc-sign" style="font-size:14px;color:var(--text)"></div>
+          <div id="kundli-asc-degree" style="font-size:12px;color:var(--muted)"></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <div style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px">Moon & Nakshatra</div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div id="kundli-moon-glyph" style="font-size:32px"></div>
+          <div id="kundli-moon-sign" style="font-size:14px;color:var(--text)"></div>
+          <div id="kundli-moon-nakshatra" style="font-size:12px;color:var(--muted)"></div>
+        </div>
+      </div>
+
+      <div id="kundli-mangal" style="margin-bottom:16px;padding:10px;border-radius:10px;background:rgba(127,224,176,0.1);border:1px solid rgba(127,224,176,0.3)">
+        <div id="kundli-mangal-title" style="font-size:12px;color:#7fe0b0;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px;font-weight:600">Mangal Dosha: Not Present</div>
+        <div id="kundli-mangal-detail" style="font-size:12px;color:var(--muted)"></div>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <div style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px">Planetary Positions</div>
+        <table id="kundli-planets-table" style="width:100%;border-collapse:collapse;font-size:13px">
+          <thead>
+            <tr style="border-bottom:1px solid var(--line2)">
+              <th style="text-align:left;padding:6px 0;color:var(--muted)">Planet</th>
+              <th style="text-align:left;padding:6px 0;color:var(--muted)">Sign</th>
+              <th style="text-align:left;padding:6px 0;color:var(--muted)">House</th>
+              <th style="text-align:right;padding:6px 0;color:var(--muted)">Degree</th>
+            </tr>
+          </thead>
+          <tbody id="kundli-planets-tbody"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-bottom:16px">
+        <div style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px">Houses (Bhavas)</div>
+        <div id="kundli-houses" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"></div>
+      </div>
+
+      <div style="margin-top:16px;display:flex;gap:10px">
+        <button onclick="window.print()" class="btn btn-line" style="flex:1">Print Chart</button>
+        <button onclick="downloadKundli()" class="btn btn-line btn-sm" style="flex:1">Download JSON</button>
+      </div>
+
+      <p style="font-size:11px;color:var(--muted);font-style:italic;text-align:center;margin-top:16px">Calculated with Swiss Ephemeris (Lahiri ayanamsa) · For detailed reading, book a consultation</p>
+    </div>
+
+    <div id="kundli-error" style="margin-top:16px;padding:16px;border-radius:12px;background:rgba(255,100,100,0.1);border:1px solid rgba(255,100,100,0.3);color:#ff6b6b;font-size:13px;text-align:center;display:none"></div>
+  </div>
+</section>
+
+<!-- SECTION: doshas -->
+<section class="sec">
+  <div class="sec-h">
+    <span class="eyebrow">Doshas</span>
+    <h2>Known planetary challenges and <em>gentle remedies</em></h2>
+  </div>
+  <div class="grid g4">
+    <div class="glass dosha-card">
+      <h3>Mangal Dosha</h3>
+      <p><strong>What it means</strong>: Mars placement causes friction, urgency, or obstacles. Often beneficial for career but challenging for marriage.</p>
+      <p><strong>Common signs</strong>: Aries, Scorpio, Capricorn ascendants; or Mars in own/significators.</p>
+      <p><strong>Gentle remedies</strong>: Red coral gemstone (after consultation), daily Surya namaskar, feeding dogs, donating red clothing.</p>
+    </div>
+    <div class="glass dosha-card">
+      <h3>Kaal Sarp Dosha</h3>
+      <p><strong>What it means</strong>: All planets are between Rahu and Ketu, creating karmic pressure and slow progress.</p>
+      <p><strong>Common signs</strong>: Kundali with Rahu-Ketu axis prominent, often in water signs.</p>
+      <p><strong>Gentle remedies</strong>: Rudraksha mala, Nag chanting, donation of green vegetables, wearing yellow topaz (after consultation).</p>
+    </div>
+    <div class="glass dosha-card">
+      <h3>Pitra Dosha</h3>
+      <p><strong>What it means</strong>: Unfinished business with ancestors, often manifesting as career blocks or relationship challenges.</p>>
+      <p><strong>Common signs</strong>: Weak Moon, Moon in 12th house, or Moon in Cancer without benefics.</p>
+      <p><strong>Gentle remedies</strong>: Shraddha ceremonies, feeding ancestors, chanting Om Brahma Gayatri, donating white rice.</p>
+    </div>
+    <div class="glass dosha-card">
+      <h3>Shani Sade Sati</h3>
+      <p><strong>What it means</strong>: Saturn's transit through the 12 houses starting from Capricorn. Testing period of 7-8 years bringing karmic lessons.</p>
+      <p><strong>Common signs</strong>: Capricorn and Aquarius ascendants, Saturn in own/significators.</p>
+      <p><strong>Gentle remedies</strong>: Blue Sapphire (after consultation), Black sesame donations, Saturday worship, holding left hand during Saturn puja.</p>
+    </div>
+  </div>
+  <div style="padding:20px 24px;margin-top:24px;border-left:2px solid var(--gold);background:rgba(217,183,92,.05)">
+    <p style="font-size:14px;color:var(--muted);margin:0"><strong>Remedies are supportive practices, not guarantees.</strong> I never prescribe a gemstone without first reading your complete birth chart. These are traditional guidelines only.</p>
+  </div>
+</section>
+
+<!-- SECTION: gemstone-guide -->
+<section class="sec">
+  <div class="sec-h">
+    <span class="eyebrow">Gemstones</span>
+    <h2>Gemstone guide</h2>
+    <p>Each planet's associated stone, metal, finger, and day. All stones verified and certified.</p>
+  </div>
+  <div class="gemstone-grid" id="gemstone-grid">
+    <!-- 9 gemstone tiles populated by JS -->
+  </div>
+</section>
+
+<!-- SECTION: book-reading -->
+<section class="sec" id="book-astro">
+  <div class="sec-h">
+    <span class="eyebrow">Book</span>
+    <h2>Choose your <em>time with the chart</em></h2>
+  </div>
+  <div class="glass booking" data-service="Astrology">
+    <!-- Booking widget populated by JS -->
+  </div>
+</section>
+
+<!-- SECTION: how-session-works -->
+<section class="sec" style="padding-top:0">
+  <div class="sec-h">
+    <span class="eyebrow">Process</span>
+    <h2>How a session works</h2>
+  </div>
+  <div class="glass" style="padding:24px">
+    <ul class="timeline">
+      <li class="done">
+        <span style="font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:28px">1.</span>
+        <div>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:20px;margin:0">Book and share birth details</p>
+          <p style="color:var(--muted);font-size:14px">Date, time, place, and your question.</p>
+        </div>
+      </li>
+      <li class="done">
+        <span style="font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:28px">2.</span>
+        <div>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:20px;margin:0">I prepare the chart before the call</p>
+          <p style="color:var(--muted);font-size:14px">Transits, dasha, and potential timing.</p>
+        </div>
+      </li>
+      <li class="done">
+        <span style="font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:28px">3.</span>
+        <div>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:20px;margin:0">We talk, you ask, I explain</p>
+          <p style="color:var(--muted);font-size:14px">Live reading via Google Meet, phone, or WhatsApp video.</p>
+        </div>
+      </li>
+      <li class="done">
+        <span style="font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:28px">4.</span>
+        <div>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:20px;margin:0">Written notes and remedies</p>
+          <p style="color:var(--muted);font-size:14px">PDF summary within 24 hours of your session.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION: testimonials -->
+<section class="sec">
+  <div class="sec-h">
+    <span class="eyebrow">In their words</span>
+    <h2>Client feedback</h2>
+  </div>
+  <div class="grid g3">
+    <div class="glass testi">
+      <q>"The timing she gave for my job change was accurate to the month. I felt heard, not sold to."</q>
+      <b>Meera P.</b>
+      <small>Mumbai · Astrology, 60 min</small>
+    </div>
+    <div class="glass testi">
+      <q>"My reading felt like talking to a wise friend. I left with clarity, not fear."</q>
+      <b>Ravi K.</b>
+      <small>Delhi · Astrology, 30 min</small>
+    </div>
+    <div class="glass testi">
+      <q>"The dasha timing she explained matches what I'm experiencing. Thank you for the honesty."</q>
+      <b>Anjali S.</b>
+      <small>Bangalore · Astrology, 15 min</small>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: faq -->
+<section class="sec faq">
+  <div class="sec-h">
+    <span class="eyebrow">Questions</span>
+    <h2>Common consultations</h2>
+  </div>
+  <details class="glass">
+    <summary>I don't know my exact birth time</summary>
+    <p>We can work with an approximate time and use rectification techniques, or focus on transit-based timing. Mention your uncertainty in the question box - I can often narrow it down to within 15-30 minutes.</p>
+  </details>
+  <details class="glass">
+    <summary>Vedic or Western, which do you use?</summary>
+    <p>I practice Vedic (Parashari) and KP (Krishnamurti Paddhati) systems. These are my primary tools. Transits are interpreted through the sign on your Descendant as well as your natal placements. Western astrology is not a separate reading track.</p>
+  </details>
+  <details class="glass">
+    <summary>Do remedies really work?</summary>
+    <p>Remedies are supportive practices rooted in tradition. They are not guarantees and never replace medical, legal, or financial advice. Results depend on sincere practice and timing. I always read your chart before recommending anything.</p>
+  </details>
+  <details class="glass">
+    <summary>How is the call done?</summary>
+    <p>Google Meet or phone, your choice. You receive the link on email and WhatsApp after payment. Sessions are recorded (audio only) for my reference, not yours. Your privacy is kept.</p>
+  </details>
+  <details class="glass">
+    <summary>Can you read for a family member?</summary>
+    <p>I can read any birth chart you provide details for, but the readings are for guidance, not for predicting someone else's future. I do not work on anyone else's free will. If you're concerned about them, ask about their chart to understand them better, not to change them.</p>
+  </details>
+</section>
+
+<!-- SECTION: free-consultation -->
+<section class="sec" id="consult-astrology">
+  <div class="sec-h center">
+    <span class="eyebrow">Personal consultation</span>
+    <h2>Your first question is free</h2>
+  </div>
+  <div class="glass form">
+    <h3>Tell me what is on your mind</h3>
+    <p>Write in your own words. I reply within 24 hours on WhatsApp or email. Your first question is always free.</p>
+    <form onsubmit="return submitLead(event)">
+      <div class="row">
+        <div class="field">
+          <label>Name</label>
+          <input name="name" required placeholder="Your name">
+        </div>
+        <div class="field">
+          <label>Mobile number</label>
+          <input name="phone" required pattern="[6-9][0-9]{9}" placeholder="10-digit Indian mobile">
+        </div>
+      </div>
+      <div class="field">
+        <label>Email ID</label>
+        <input name="email" type="email" required placeholder="your@email.com">
+      </div>
+      <div class="field">
+        <label>Your question</label>
+        <textarea name="question" required placeholder="What would you like to know about? Add birth details if relevant."></textarea>
+      </div>
+      <div class="check">
+        <input type="checkbox" required id="consent-18">
+        <label for="consent-18" style="color:var(--muted);font-size:13px">I am 18 or older</label>
+      </div>
+      <div class="check">
+        <input type="checkbox" required id="consent-policy">
+        <label for="consent-policy" style="color:var(--muted);font-size:13px">I agree to be contacted and accept the privacy policy</label>
+      </div>
+      <button class="btn btn-gold" type="submit">Send my free question</button>
+    </form>
+    <div style="font-size:12px;color:var(--muted);margin-top:16px">
+      Your first question is free. I reply within 24 hours. Guidance only, not medical or legal advice.
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: disclaimer -->
+<footer>
+  <div class="fg">
+    <div>
+      <div class="brand" style="margin-bottom:12px">Cosmic Guidance</div>
+      <p style="color:var(--muted);font-size:14px;max-width:320px">
+        A house of spiritual guidance. Astrology and Tarot readings, Vastu for your space, respectful study of Tantra, Hoodoo and Demonology. Consult, book, find sacred objects.
+      </p>
+    </div>
+    <div>
+      <h4>Paths</h4>
+      <a onclick="go('home')">Home</a>
+      <a onclick="go('astrology')">Astrology</a>
+      <a onclick="go('tarot')">Tarot</a>
+      <a onclick="go('vastu')">Vastu</a>
+      <a onclick="go('tantra')">Tantra</a>
+      <a onclick="go('hoodoo')">Hoodoo</a>
+      <a onclick="go('demonology')">Demonology</a>
+    </div>
+    <div>
+      <h4>Shelf</h4>
+      <a onclick="go('shop')">Sacred objects</a>
+      <a onclick="go('track')">Track order</a>
+      <a>Shipping policy</a>
+      <a>Refund policy</a>
+    </div>
+    <div>
+      <h4>House</h4>
+      <a>About</a>
+      <a>Contact</a>
+      <a>Terms</a>
+      <a>Privacy</a>
+      <a>Disclaimer</a>
+      <a onclick="go('admin')">Admin</a>
+    </div>
+  </div>
+  <div class="disc">
+    Content is for spiritual and educational purposes only. No guaranteed outcomes. Not a substitute for medical, legal, financial or mental health advice.
+    <br><br>
+    © 2026 Cosmic Guidance.
+  </div>
+</footer>
+
+<script>
+/* Stellar background */
+var cv=document.getElementById('stars'),cx=cv.getContext('2d'),S=[];
+function sizeCanvas(){cv.width=innerWidth;cv.height=innerHeight;S=[];var n=Math.min(380,Math.floor(innerWidth/3.5));for(var i=0;i<n;i++)S.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.2,v:Math.random()*.1+.02,t:Math.random()*6.28,g:Math.random()<.18})}
+function draw(){cx.clearRect(0,0,cv.width,cv.height);for(var i=0;i<S.length;i++){var s=S[i];s.t+=.015;s.y-=s.v;if(s.y<0)s.y=cv.height;var a=.35+Math.sin(s.t)*.3;cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.28);cx.fillStyle=s.g?'rgba(243,220,154,'+a+')':'rgba(220,228,255,'+a+')';cx.fill()}requestAnimationFrame(draw)}
+sizeCanvas();addEventListener('resize',sizeCanvas);draw();
+
+/* Utility functions */
+function esc(s){return String(s==null?'':s).replace(/[&<"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]||c})}
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN')}
+
+/* Navigation */
+function go(p){document.querySelectorAll('.page').forEach(function(x){x.classList.remove('on')});document.getElementById('p-'+p).classList.add('on');document.querySelectorAll('#pathbar a').forEach(function(a){a.classList.toggle('on',a.dataset.p===p)});window.scrollTo({top:0,behavior:'smooth'})}
+function scrollToId(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+
+/* Zodiac glyphs for birth chart */
+(function(){
+  var signs=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+  var names=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+  var container=document.getElementById('astro-glyphs');
+  for(var i=0;i<12;i++){
+    var a=(i*30-90)*Math.PI/180;
+    var x=200+152*Math.cos(a);
+    var y=206+152*Math.sin(a);
+    container.innerHTML+='<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="16" fill="#f3dc9a" text-anchor="middle" font-family="serif">'+signs[i]+'</text>';
+  }
+})();
+
+/* Today's sky placeholder */
+document.getElementById('sky-sun').textContent=getSunSign();
+document.getElementById('sky-moon').textContent='Taurus';
+
+function getSunSign(){
+  var d=new Date(),t=[[20,'Capricorn','Aquarius'],[19,'Aquarius','Pisces'],[21,'Pisces','Aries'],[20,'Aries','Taurus'],[21,'Taurus','Gemini'],[21,'Gemini','Cancer'],[23,'Cancer','Leo'],[23,'Leo','Virgo'],[23,'Virgo','Libra'],[23,'Libra','Scorpio'],[22,'Scorpio','Sagittarius'],[22,'Sagittarius','Capricorn']][d.getMonth()];
+  return d.getDate()<t[0]?t[1]:t[2]
+}
+
+/* Daily horoscope data */
+var horoscopeDaily = {
+  Aries: "Aries, your confidence is a power today. Focus on starting that project you've been avoiding. Avoid conflicts over money. Lucky colour: Red.",
+  Taurus: "Taurus, your steady energy brings results. Good day for financial decisions. Avoid impulsive purchases. Lucky colour: Green.",
+  Gemini: "Gemini, communication flows freely. Perfect for learning or expressing ideas. Avoid over-promising. Lucky colour: Yellow.",
+  Cancer: "Cancer, emotions run deep. Tend to home matters and self-care. Avoid isolation. Lucky colour: Silver.",
+  Leo: "Leo, your charisma attracts opportunities. Take the spotlight in important meetings. Avoid arrogance. Lucky colour: Gold.",
+  Virgo: "Virgo, details are your strength. Organize your space and work. Avoid perfectionism. Lucky colour: Blue.",
+  Libra: "Libra, balance is key. Make decisions with fairness. Avoid indecision. Lucky colour: Pink.",
+  Scorpio: "Scorpio, your intensity brings transformation. Deep conversations reveal truth. Avoid power struggles. Lucky colour: Black.",
+  Sagittarius: "Sagittarius, your optimism opens doors. Travel or learning plans look promising. Avoid over-extension. Lucky colour: Purple.",
+  Capricorn: "Capricorn, work ethic pays off. Take calculated risks. Avoid burnout. Lucky colour: Brown.",
+  Aquarius: "Aquarius, innovation sparks. Group projects succeed. Avoid being detached. Lucky colour: Turquoise.",
+  Pisces: "Pisces, creativity flows. Trust your intuition. Avoid escapism. Lucky colour: Sea green."
+};
+
+var horoscopeWeekly = {
+  Aries: "The week holds promise from Wednesday. A choice about career or study will define the next month. Focus / Avoid / Lucky colour: Red."
+};
+
+var horoscopeMonthly = {
+  Aries: "This month, Jupiter moves through your 10th. Professional expansion is likely. Start important projects in the second half."
+};
+
+/* Render horoscope signs */
+var signs = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+var currentPeriod = 'daily';
+var signData = horoscopeDaily;
+
+function renderHoroscope(){
+  var grid=document.getElementById('horoscope-grid');
+  grid.innerHTML = signs.map(function(s, i){
+    var data = signData[s] || "Daily guidance for " + s + ". Focus on what brings you peace. Avoid what drains you.";
+    var parts = data.split(' / ');
+    return '<div class="sign-card" onclick="toggleSign(this)" style="cursor:pointer">' +
+      '<div class="sign-glyph">'+getGlyph(i)+'</div>' +
+      '<div class="sign-name">'+s+'</div>' +
+      '<div class="sign-range">'+getDateRange(s)+'</div>' +
+      '<div class="sign-reading">'+escapeHtml(data.split(' / ')[0])+'' +
+      '<div class="sign-expanded" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)">' +
+      '<p><strong>Focus:</strong> '+escapeHtml(parts[0] || 'Stay mindful')+ '</p>' +
+      '<p><strong>Avoid:</strong> '+ escapeHtml(parts[1] || 'Steer clear of conflict')+ '</p>' +
+      '<p><strong>Lucky colour:</strong> '+ (parts[2] || 'Your inner colour')+ '</p>' +
+      '</div>' +
+      '</div>';
+  }).join('');
+}
+
+function getGlyph(i){
+  var g=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+  return g[i];
+}
+
+function getDateRange(s){
+  var ranges = {
+    'Aries':'21 Mar - 19 Apr',
+    'Taurus':'20 Apr - 20 May',
+    'Gemini':'21 May - 20 Jun',
+    'Cancer':'21 Jun - 22 Jul',
+    'Leo':'23 Jul - 22 Aug',
+    'Virgo':'23 Aug - 22 Sep',
+    'Libra':'23 Sep - 22 Oct',
+    'Scorpio':'23 Oct - 21 Nov',
+    'Sagittarius':'22 Nov - 21 Dec',
+    'Capricorn':'22 Dec - 19 Jan',
+    'Aquarius':'20 Jan - 18 Feb',
+    'Pisces':'19 Feb - 20 Mar'
+  };
+  return ranges[s] || '';
+}
+
+function escapeHtml(text){
+  var div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function toggleSign(card){
+  card.classList.toggle('expanded');
+}
+
+function setPeriod(period){
+  var btn, data;
+  ['daily','weekly','monthly'].forEach(function(p){
+    btn=document.getElementById('btn-'+p);
+    if(btn) btn.classList.toggle('btn-line', p !== period);
+    if(btn) btn.classList.toggle('btn-gold', p === period);
+  });
+  if(period === 'weekly') data = horoscopeWeekly;
+  else if(period === 'monthly') data = horoscopeMonthly;
+  else data = horoscopeDaily;
+  signData = data;
+  renderHoroscope();
+}
+
+/* Compatibility checker */
+function checkCompatibility(){
+  var moonSelect=document.getElementById('moon-sign');
+  var theirSelect=document.getElementById('their-moon-sign');
+  var moon=moonSelect.value;
+  var their=take.value||theirSelect.value;
+  var result=document.getElementById('compatibility-result');
+
+  if(!moon || !their){
+    result.style.display='none';
+    return;
+  }
+
+  // Calculate compatibility (simplified)
+  var harmony, rating;
+  var compatibility = {
+    'Aries|Aries': {h:'Both assertive, need space', r:2},
+    'Aries|Taurus': {h:'Fire meets Earth - slow burn', r:3},
+    'Aries|Gemini': {h:'Dynamic energy, mental connection', r:4},
+    'Taurus|Taurus': {h:'Steady and stable foundation', r:5},
+    'Taurus|Gemini': {h:'Earth and air need common ground', r:2},
+    'Gemini|Gemini': {h:'Easy communication, variety needed', r:4},
+    'Cancer|Cancer': {h:'Deep emotional bond', r:4},
+    'Leo|Leo': {h:'Both like the spotlight - divide attention', r:2},
+    'Virgo|Virgo': {h:'Detail-oriented, practical', r:4},
+    'Libra|Libra': {h:'Natural harmony seekers', r:5},
+    'Scorpio|Scorpio': {h:'Intense connection, potential power struggles', r:2},
+    'Sagittarius|Sagittarius': {h:'Shared love of freedom', r:4},
+    'Capricorn|Capricorn': {h:'Ambitious but cautious alliance', r:4},
+    'Aquarius|Aquarius': {h:'Innovative minds, need for independence', r:3},
+    'Pisces|Pisces': {h:'Dreamy connection, need boundaries', r:3}
+  };
+
+  var key = [moon, their].sort().join('|');
+  var match = compatibility[key] || {h:'Compatible in moon signs - enjoy your connection', r:3};
+
+  document.getElementById('comp-harmony').textContent = match.h;
+
+  // Render stars
+  var starsHtml = '';
+  var stars = Math.floor(match.r);
+  for(var j=0;j<5;j++){
+    starsHtml += '<svg class="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+  }
+  document.getElementById('comp-stars').innerHTML = starsHtml;
+  result.style.display='block';
+}
+
+/* Gemstone guide */
+function renderGemstoneGuide(){
+  var grid=document.getElementById('gemstone-grid');
+  var gems = [
+    {name:'Sun (Ruby)', color:'#e50914', metal:'Gold', finger:'Ring finger (right)', day:'Sunday', link:'/shop?gem=Ruby'},
+    {name:'Moon (Pearl)', color:'#f8f9fa', metal:'Silver', finger:'Neck', day:'Monday', link:'/shop?gem=Pearl'},
+    {name:'Mars (Red Coral)', color:'#cd5c5c', metal:'Gold', finger:'Ring finger', day:'Tuesday', link:'/shop?gem=Coral'},
+    {name:'Mercury (Emerald)', color:'#50c878', metal:'Gold', finger:'Ring finger', day:'Wednesday', link:'/shop?gem=Emerald'},
+    {name:'Jupiter (Yellow Sapphire)', color:'#ffd700', metal:'Gold', finger:'Ring finger', day:'Thursday', link:'/shop?gem=Sapphire'},
+    {name:'Venus (Diamond)', color:'#e8e8e8', metal:'Platinum', finger:'Ring finger', day:'Friday', link:'/shop?gem=Diamond'},
+    {name:'Saturn (Blue Sapphire)', color:'#0f4c81', metal:'Silver', finger:'Ring finger', day:'Saturday', link:'/shop?gem=BlueSapphire'},
+    {name:'Rahu (Hessonite)', color:'#ff7e00', metal:'Gold', finger:'Ring finger', day:'Tuesday', link:'/shop?gem=Hessonite'},
+    {name:'Ketu (Cat\'s Eye)', color:'#f8f8ff', metal:'Silver', finger:'Ring finger', day:'Saturday', link:'/shop?gem=Catseye'}
+  ];
+
+  grid.innerHTML = gems.map(function(g, i){
+    return '<div class="glass gemstone-tile">' +
+      '<div class="gemstone-color" style="background:'+g.color+'"></div>' +
+      '<div class="gemstone-name">'+g.name+'</div>' +
+      '<div class="gemstone-metal" style="color:var(--muted)">Metal: '+g.metal+'</div>' +
+      '<div class="gemstone-finger" style="color:var(--muted)">Worn: '+g.finger+', '+g.day+'</div>' +
+      '<a href="'+g.link+'" class="btn btn-line btn-sm" style="margin-top:12px">View on the shelf</a>' +
+      '</div>';
+  }).join('');
+}
+
+/* Booking widget */
+var prices = {
+  Astrology: {15: 499, 30: 999, 60: 1799}
+};
+var allSlots = ['10:00','10:30','11:00','11:30','12:00','15:00','15:30','16:00','16:30','17:00','18:00','18:30','19:00'];
+
+function renderBooking(){
+  var container=document.querySelector('.booking');
+  if(!container) return;
+
+  var svc='Astrology';
+  var durations = [15,30,60];
+  var durationLabels = {15: 'One quick question', 30: 'Focused reading', 60: 'Full session + written notes'};
+  var dates=[];
+  for(var i=1;i<=7;i++){
+    var d=new Date();
+    d.setDate(d.getDate()+i);
+    dates.push(d.toISOString().slice(0,10));
+  }
+
+  // State
+  var state = {
+    dur: 30,
+    slot: null,
+    date: dates[0]
+  };
+
+  var takenSlots = []; // In production, this comes from server
+
+  function renderPrice(){
+    return money(prices[svc][state.dur]);
+  }
+
+  function renderSlots(){
+    var todayTaken = takenSlots.filter(function(s){return s.date===state.date}).map(function(s){return s.slot});
+    var sel = state.slot ? '<option value="'+state.slot+'">'+state.slot+' · selected</option>' : '<option value="" selected disabled>Pick a slot</option>';
+    var opts = allSlots.map(function(s){
+      var off = todayTaken.indexOf(s)>-1;
+      return off ? '<option value="'+s+'" disabled>'+s+' · taken</option>' : '<option value="'+s+'">'+s+'</option>';
+    }).join('');
+    container.querySelector('.bslot').innerHTML = sel + opts;
+  }
+
+  function renderSummary(){
+    container.querySelector('.summary').textContent =
+      svc + ' · ' + state.dur + ' min · '+ state.date + ' · ' + (state.slot || 'pick a slot') + ' · ₹' + prices[svc][state.dur];
+  }
+
+  window.bookingState = state;
+
+  var durationsHtml = durations.map(function(d){
+    var selected = d===30;
+    return '<div class="dur '+ (selected?'sel':'') +'" data-d="'+d+'">'+
+      '<b>'+d+' min</b>'+
+      '<small>'+durationLabels[d]+'</small>'+
+      '<span class="price">'+money(prices[svc][d])+'</span>'+
+      '</div>';
+  }).join('');
+
+  var datesHtml = dates.map(function(d){
+    return '<option value="'+d+'">'+d+'</option>';
+  }).join('');
+
+  container.innerHTML = '<div class="durs">'+durationsHtml+'</div>'+
+    '<div class="row">'+
+      '<div class="field">'+
+        '<label>Date</label>'+
+        '<select class="bdate">'+datesHtml+'</select>'+
+      '</div>'+
+      '<div class="field">'+
+        '<label>Mode</label>'+
+        '<select class="bmode">'+
+          '<option>Google Meet</option>'+
+          '<option>Phone call</option>'+
+          '<option>WhatsApp video</option>'+
+        '</select>'+
+      '</div>'+
+    '</div>'+
+    '<div class="field" style="margin-bottom:0">'+
+      '<label>Available slots (IST)</label>'+
+    '</div>'+
+    '<select class="bslot slots-select">'+
+      '<option value="" selected disabled>Pick a slot</option>'+
+    '</select>'+
+    '<div class="summary" style="background:rgba(5,6,12,.4);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;margin:16px 0;box-sizing:border-box;font-size:14px;"></div>'+
+    '<div class="row">'+
+      '<div class="field">'+
+        '<label>Name</label>'+
+        '<input class="bname" placeholder="Your name">'+
+      '</div>'+
+      '<div class="field">'+
+        '<label>Mobile</label>'+
+        '<input class="bphone" placeholder="98XXXXXXXX" pattern="[6-9][0-9]{9}">'+
+      '</div>'+
+    '</div>'+
+    '<div class="field">'+
+      '<label>Email</label>'+
+      '<input class="bemail" type="email" placeholder="you@email.com">'+
+    '</div>'+
+    '<div class="field">'+
+      '<label>Birth date</label>'+
+      '<input class="bdob" type="date">'+
+    '</div>'+
+    '<div class="row">'+
+      '<div class="field">'+
+        '<label>Birth time</label>'+
+        '<input class="btime" type="time">'+
+      '</div>'+
+      '<div class="field">'+
+        '<label>Birth place</label>'+
+        '<input class="bplace" placeholder="City, Country">'+
+      '</div>'+
+    '</div>'+
+    '<div class="field">'+
+      '<label>Your question</label>'+
+      '<textarea class="bq" style="min-height:80px" placeholder="What would you like to know about your chart?"></textarea>'+
+    '</div>'+
+    '<p style="font-size:12px;color:var(--muted);margin-top:8px">Don\'t know your birth time? Pick approximate and tell me in the question box.</p>'+
+    '<button class="btn btn-gold" style="width:100%;margin-top:16px" onclick="confirmBooking()">Pay and confirm booking</button>'+
+    '<p style="font-size:12px;color:var(--muted);margin-top:10px">Free rescheduling up to 24 hours before the slot.</p>';
+
+  renderSlots();
+  renderSummary();
+
+  // Handle duration selection
+  var durEls = container.querySelectorAll('.dur');
+  durEls.forEach(function(el){
+    el.onclick = function(){
+      durEls.forEach(function(x){x.classList.remove('sel')});
+      el.classList.add('sel');
+      state.dur = parseInt(el.dataset.d);
+      renderSummary();
+    };
+  });
+
+  // Handle date selection
+  container.querySelector('.bdate').onchange = function(){
+    state.slot = null;
+    renderSlots();
+    renderSummary();
+  };
+
+  // Handle slot dropdown selection
+  container.querySelector('.bslot').onchange = function(){
+    state.slot = this.value || null;
+    renderSummary();
+  };
+}
+
+function confirmBooking(){
+  var b = document.querySelector('.booking');
+  var name = b.querySelector('.bname').value.trim();
+  var phone = b.querySelector('.bphone').value.trim();
+  var email = b.querySelector('.bemail').value.trim();
+  var question = b.querySelector('.bq').value.trim();
+
+  if(!window.bookingState.slot || !name || !phone){
+    alert('Please select a slot and provide your name and mobile number.');
+    return;
+  }
+
+  var booking = {
+    service: 'Astrology',
+    dur: window.bookingState.dur,
+    date: window.bookingState.date,
+    slot: window.bookingState.slot,
+    name: name,
+    phone: phone,
+    email: email,
+    question: question,
+    amount: prices.Astrology[window.bookingState.dur],
+    status: 'paid (demo)'
+  };
+
+  // Store in localStorage for demo
+  var bookings = JSON.parse(localStorage.getItem('tg_bookings') || '[]');
+  bookings.unshift(booking);
+  localStorage.setItem('tg_bookings', JSON.stringify(bookings));
+
+  alert('Booking confirmed (demo)! Details: ' +
+    'Astrology · ' + window.bookingState.dur + ' min · '+
+    window.bookingState.date + ' · ' + window.bookingState.slot +
+    ' · ₹' + prices.Astrology[window.bookingState.dur] +
+    '\n\nIn production, the payment gateway would open here.');
+}
+
+/* Lead form submission */
+function submitLead(e){
+  e.preventDefault();
+  var form = e.target;
+  var name = form.querySelector('[name="name"]').value.trim();
+  var phone = form.querySelector('[name="phone"]').value.trim();
+  var email = form.querySelector('[name="email"]').value.trim();
+  var question = form.querySelector('[name="question"]').value.trim();
+
+  if(!name || !phone || !question){
+    alert('Please fill in all required fields.');
+    return false;
+  }
+
+  var lead = {
+    name: name,
+    phone: phone,
+    email: email,
+    question: question,
+    section: 'Astrology',
+    status: 'new',
+    createdAt: new Date().toISOString()
+  };
+
+  var leads = JSON.parse(localStorage.getItem('tg_leads') || '[]');
+  leads.unshift(lead);
+  localStorage.setItem('tg_leads', JSON.stringify(leads));
+
+  form.reset();
+  alert('Your question has been received. I will reply within 24 hours.');
+  return false;
+}
+
+function moonSignFromDate(dob){
+  const ref = new Date('2026-12-03');
+  const target = new Date(dob);
+  const diffDays = (target.getTime() - ref.getTime()) / (1000 * 60 * 60 * 24);
+  const idx = ((1 + Math.round(diffDays / 2.27)) % 12 + 12) % 12;
+  return ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'][idx];
+}
+
+async function checkCompatibility(){
+  var aName = document.getElementById('comp-a-name').value.trim();
+  var aDob = document.getElementById('comp-a-dob').value.trim();
+  var aTob = document.getElementById('comp-a-tob').value.trim();
+  var aPlace = document.getElementById('comp-a-place').value.trim();
+  var bName = document.getElementById('comp-b-name').value.trim();
+  var bDob = document.getElementById('comp-b-dob').value.trim();
+  var bTob = document.getElementById('comp-b-tob').value.trim();
+  var bPlace = document.getElementById('comp-b-place').value.trim();
+
+  if(!aName || !aDob || !bName || !bDob){
+    alert('Please fill in both names and dates of birth.');
+    return;
+  }
+
+  try {
+    var res = await fetch('/api/kundli-milan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        personA: { name: aName, dob: aDob, tob: aTob, place: aPlace },
+        personB: { name: bName, dob: bDob, tob: bTob, place: bPlace },
+      }),
+    });
+    var result = await res.json();
+
+    var stars = Math.round(result.rating) || 0;
+    var filled = '★'.repeat(stars) + '☆'.repeat(5 - stars);
+
+    document.getElementById('comp-stars').textContent = filled;
+    document.getElementById('comp-names').textContent = aName + ' ↔ ' + bName;
+    document.getElementById('comp-details').textContent = 'Guna Milan score: ' + (result.gunas || 0) + ' / 36 · Source: ' + (result.source || 'demo');
+    document.getElementById('comp-harmony').textContent = result.harmony || 'Unable to calculate.';
+    document.getElementById('compatibility-result').style.display = 'block';
+  } catch (e) {
+    alert('Unable to calculate compatibility at the moment. Please try again.');
+  }
+}
+
+function generateKundli(){
+  var name = document.getElementById('kundli-name').value.trim();
+  var dob = document.getElementById('kundli-dob').value.trim();
+  var tob = document.getElementById('kundli-tob').value.trim();
+  var place = document.getElementById('kundli-place').value.trim();
+
+  if(!name || !dob || !tob){
+    alert('Please fill in name, date and time of birth.');
+    return;
+  }
+
+  fetch('/api/kundli', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: name, dob: dob, tob: tob, place: place }),
+  })
+  .then(function(res){ return res.json(); })
+  .then(function(result){
+    if(result.error){
+      document.getElementById('kundli-error').textContent = result.error;
+      document.getElementById('kundli-error').style.display = 'block';
+      document.getElementById('kundli-result').style.display = 'none';
+      return;
+    }
+    document.getElementById('kundli-error').style.display = 'none';
+    document.getElementById('kundli-result').style.display = 'block';
+
+    document.getElementById('kundli-native-name').textContent = result.name;
+    document.getElementById('kundli-native-details').textContent = result.dob + ' · ' + result.tob + ' · ' + result.place;
+
+    document.getElementById('kundli-asc-glyph').textContent = result.ascendant.sign.glyph;
+    document.getElementById('kundli-asc-sign').textContent = result.ascendant.sign.name;
+    document.getElementById('kundli-asc-degree').textContent = result.ascendant.degree_in_sign + '°';
+
+    if(result.moon){
+      document.getElementById('kundli-moon-glyph').textContent = result.moon.glyph;
+      document.getElementById('kundli-moon-sign').textContent = result.moon.sign.name;
+      document.getElementById('kundli-moon-nakshatra').textContent = result.moon.nakshatra.name + ' · Pada ' + result.moon.nakshatra.pada;
+    }
+
+    var mangalDiv = document.getElementById('kundli-mangal');
+    var mangalTitle = document.getElementById('kundli-mangal-title');
+    var mangalDetail = document.getElementById('kundli-mangal-detail');
+    if(result.mangal_dosha){
+      mangalDiv.style.background = 'rgba(255,100,100,0.1)';
+      mangalDiv.style.borderColor = 'rgba(255,100,100,0.3)';
+      mangalTitle.textContent = 'Mangal Dosha: Present';
+      mangalTitle.style.color = '#ff6b6b';
+      mangalDetail.textContent = 'Mars in house ' + result.mars.house + ' from Lagna';
+    } else {
+      mangalDiv.style.background = 'rgba(127,224,176,0.1)';
+      mangalDiv.style.borderColor = 'rgba(127,224,176,0.3)';
+      mangalTitle.textContent = 'Mangal Dosha: Not Present';
+      mangalTitle.style.color = '#7fe0b0';
+      mangalDetail.textContent = 'Mars in house ' + (result.mars ? result.mars.house : '—') + ' from Lagna';
+    }
+
+    // Planets table
+    var tbody = document.getElementById('kundli-planets-tbody');
+    tbody.innerHTML = '';
+    result.planets.forEach(function(p, idx){
+      var tr = document.createElement('tr');
+      tr.style.borderBottom = '1px solid rgba(255,255,255,0.04)';
+      tr.innerHTML = '<td style="padding:6px 0;color:var(--text)">'+p.glyph+' '+p.name+'</td>'+
+                     '<td style="padding:6px 0;color:var(--gold2)">'+p.sign.glyph+' '+p.sign.name+'</td>'+
+                     '<td style="padding:6px 0;color:var(--muted)">'+p.house+'</td>'+
+                     '<td style="padding:6px 0;text-align:right;color:var(--muted)">'+p.degree_in_sign+'°</td>';
+      tbody.appendChild(tr);
+    });
+
+    // Houses grid
+    var housesDiv = document.getElementById('kundli-houses');
+    housesDiv.innerHTML = '';
+    result.houses.forEach(function(h){
+      var div = document.createElement('div');
+      div.style.padding = '8px';
+      div.style.borderRadius = '8px';
+      div.style.background = 'rgba(5,6,12,.3)';
+      div.style.border = '1px solid var(--line2)';
+      div.style.textAlign = 'center';
+      div.style.fontSize = '11px';
+      div.innerHTML = '<div style="color:var(--muted);font-size:10px;text-transform:uppercase">House '+h.number+'</div>'+
+                      '<div style="color:var(--gold2);font-size:20px;line-height:1">'+h.sign.glyph+'</div>'+
+                      '<div style="color:var(--muted);font-size:10px">'+h.sign.name+'</div>';
+      housesDiv.appendChild(div);
+    });
+
+    window.kundliData = result;
+  })
+  .catch(function(){
+    alert('Unable to generate chart. Please try again.');
+  });
+}
+
+function downloadKundli(){
+  if(!window.kundliData) return;
+  var blob = new Blob([JSON.stringify(window.kundliData, null, 2)], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = (window.kundliData.name || 'kundli').replace(/\s+/g, '_') + '_kundli.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* Initialize */
+renderHoroscope();
+renderGemstoneGuide();
+renderBooking();
+</script>
+
+</body>
+</html>

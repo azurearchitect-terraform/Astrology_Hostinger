@@ -107,6 +107,8 @@ export interface Campaign {
   code: string;
   start: string;
   end: string;
+  benefit?: string;
+  active?: boolean;
 }
 
 export interface Content {

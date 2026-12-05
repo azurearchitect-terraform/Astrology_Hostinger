@@ -255,12 +255,7 @@ export default function HomePage() {
         </section>
 
         {/* Campaign Band */}
-        <div className="campaign-band">
-          <span className="campaign-code">DIWALI20</span>
-          <p className="campaign-text">
-            20% off all yantras and lamps. <em>Ends in <span className="campaign-countdown">5 days</span></em>.
-          </p>
-        </div>
+        <CampaignBand />
 
         {/* Free Consultation Form */}
         <section id="free-question" className="consultation-section" style={{ margin: '80px 0' }}>
@@ -286,5 +281,36 @@ export default function HomePage() {
         </section>
       </Container>
     </section>
+  );
+}
+
+/* Campaign Band Component */
+function CampaignBand() {
+  const { campaigns } = useApp();
+  const now = new Date();
+
+  // Find active campaign (within date range)
+  const activeCampaign = campaigns.find((c: any) => {
+    const start = new Date(c.start);
+    const end = new Date(c.end);
+    return now >= start && now <= end && c.active;
+  });
+
+  if (!activeCampaign) {
+    return null;
+  }
+
+  // Calculate remaining days
+  const endDate = new Date(activeCampaign.end);
+  const diffTime = Math.max(0, endDate.getTime() - now.getTime());
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+  return (
+    <div className="campaign-band">
+      <span className="campaign-code">{activeCampaign.code}</span>
+      <p className="campaign-text">
+        {activeCampaign.benefit || '20% off'} all yantras and lamps. <em>Ends in <span className="campaign-countdown">{diffDays > 0 ? diffDays : 'ends today'}</span></em>.
+      </p>
+    </div>
   );
 }

@@ -1,0 +1,13 @@
+[
+  {
+    "id": 1,
+    "name": "Test User",
+    "email": "test@example.com",
+    "interest": "Rootwork Consultation",
+    "message": "Testing the hoodoo inquiry form",
+    "consent": true,
+    "ethicsAck": true,
+    "status": "new",
+    "createdAt": "2026-12-04T09:43:29.940Z"
+  }
+]

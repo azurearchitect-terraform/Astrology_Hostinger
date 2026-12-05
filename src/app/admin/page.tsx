@@ -51,10 +51,7 @@ export default function AdminPage() {
 
 function AdminPageInner() {
   const { activeTab, setActiveTab } = useAdmin();
-  const { products: ctxProducts, orders, bookings, leads, promos } = useApp();
-  const [inquiries, setInquiries] = useState<any[]>([]);
-  const [products, setLocalProducts] = useState<any[]>([]);
-  const [localBookings, setLocalBookings] = useState<any[]>([]);
+  const { products: ctxProducts, orders, bookings, leads, promos, campaigns, content: siteContent, setContent, setLeads } = useApp();
   const [form, setForm] = useState<ProductForm>({
     name: '',
     description: '',
@@ -70,9 +67,12 @@ function AdminPageInner() {
     featured: false,
     active: true,
   });
-  const [editingId, setEditingId] = useState<number | null>(null);
+  const [inquiries, setInquiries] = useState<any[]>([]);
+  const [products, setLocalProducts] = useState<any[]>([]);
+  const [localBookings, setLocalBookings] = useState<any[]>([]);
   const [msg, setMsg] = useState('');
   const [msgType, setMsgType] = useState<'success' | 'error'>('success');
+  const [editingId, setEditingId] = useState<number | null>(null);
 
   // Inquiry states
   const [hoodooInquiries, setHoodooInquiries] = useState<any[]>([]);
@@ -160,7 +160,6 @@ function AdminPageInner() {
       price: '', compare: '', discountedPrice: '', stock: '0',
       weight: '0', dimensions: '', images: '', featured: false, active: true,
     });
-    setEditingId(null);
   }
 
   async function saveProduct() {
@@ -225,10 +224,10 @@ function AdminPageInner() {
   const outOfStock = products.filter(p => p.stock === 0).length;
 
   // Tab content
-  let content: JSX.Element | null = null;
+  let tabContent: JSX.Element | null = null;
 
   if (activeTab === 'dashboard') {
-    content = (
+    tabContent = (
       <div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 12, marginBottom: 30 }}>
           <StatCard label="Products" value={products.length} />
@@ -245,7 +244,7 @@ function AdminPageInner() {
       </div>
     );
   } else if (activeTab === 'products') {
-    content = (
+    tabContent = (
       <div>
         <div style={{ marginBottom: 30, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           <h2 style={{ fontSize: 22 }}>Product Management</h2>
@@ -303,7 +302,7 @@ function AdminPageInner() {
       </div>
     );
   } else if (activeTab === 'bookings') {
-    content = (
+    tabContent = (
       <div>
         <div style={{ marginTop: 40, marginBottom: 30, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           <h2 style={{ fontSize: 22 }}>Bookings (Astrology & Tarot)</h2>
@@ -357,37 +356,186 @@ function AdminPageInner() {
         </div>
       </div>
     );
-  } else if (activeTab === 'tantra-inquiries') {
-    content = (
+  } else if (activeTab === 'leads') {
+    tabContent = (
       <div>
-        <h2 style={{ fontSize: 22 }}>Tantra Inquiries</h2>
-        <TantraInquiriesTable />
+        <div style={{ marginTop: 40, marginBottom: 30, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+          <h2 style={{ fontSize: 22 }}>Leads (Free Questions)</h2>
+          <button className="btn btn-line btn-sm">Refresh</button>
+        </div>
+
+        <div className="glass" style={{ padding: 20, overflowX: 'auto' }}>
+          {leads.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: 40, color: '#9aa3bd' }}>
+              No leads yet. Free questions from homepage will appear here.
+            </div>
+          ) : (
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr style={{ textAlign: 'left', color: '#9aa3bd', fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.1em', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                  <th style={{ padding: 10, color: '#9aa3bd' }}>ID</th>
+                  <th style={{ padding: 10 }}>Name</th>
+                  <th style={{ padding: 10 }}>Phone</th>
+                  <th style={{ padding: 10 }}>Email</th>
+                  <th style={{ padding: 10 }}>Section</th>
+                  <th style={{ padding: 10 }}>Problem</th>
+                  <th style={{ padding: 10 }}>Status</th>
+                  <th style={{ padding: 10 }}>Created</th>
+                  <th style={{ padding: 10 }}>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {leads.map((l: any) => (
+                  <tr key={l.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+                    <td style={{ padding: 10, fontFamily: 'monospace', fontSize: 13, color: '#c4cbd5' }}>{l.id}</td>
+                    <td style={{ padding: 10, fontWeight: 500 }}>{l.name}</td>
+                    <td style={{ padding: 10 }}>{l.phone}</td>
+                    <td style={{ padding: 10 }}>{l.email}</td>
+                    <td style={{ padding: 10 }}>{l.section}</td>
+                    <td style={{ padding: 10, maxWidth: 300, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{l.problem}</td>
+                    <td style={{ padding: 10 }}>
+                      <select value={l.status || 'new'} onChange={(e) => {
+                        const updated = { ...l, status: e.target.value };
+                        const idx = leads.indexOf(l);
+                        if (idx >= 0) {
+                          const newLeads = [...leads];
+                          newLeads[idx] = updated;
+                          setLeads(newLeads);
+                        }
+                      }} style={{ padding: '4px 8px', borderRadius: 6, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(5,6,12,0.55)', color: '#fff', fontSize: 13 }}>
+                        <option value="new">New</option>
+                        <option value="contacted">Contacted</option>
+                        <option value="closed">Closed</option>
+                      </select>
+                    </td>
+                    <td style={{ padding: 10, fontSize: 12, color: '#9aa3bd' }}>{new Date(l.createdAt).toLocaleDateString()}</td>
+                    <td style={{ padding: 10, display: 'flex', gap: 6 }}>
+                      <button className="btn btn-line btn-sm" style={{ color: '#ff8fa3' }}>Delete</button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
       </div>
     );
-  } else if (activeTab === 'vastu-inquiries') {
-    content = (
+  } else if (activeTab === 'content') {
+    tabContent = (
       <div>
-        <h2 style={{ fontSize: 22 }}>Vastu Inquiries</h2>
-        <VastuInquiriesTable />
+        <div style={{ marginBottom: 30, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+          <h2 style={{ fontSize: 22 }}>Site Content</h2>
+        </div>
+
+        <div className="glass" style={{ padding: 24, maxWidth: 800 }}>
+          <h3 style={{ marginBottom: 20, color: '#d9b75c' }}>Guide's Note</h3>
+          <div style={{ marginBottom: 16 }}>
+            <label style={{ display: 'block', fontSize: 12, color: '#9aa3bd', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Note</label>
+            <textarea value={siteContent.note} onChange={(e) => setContent({ ...siteContent, note: e.target.value })} rows={4} style={{ width: '100%', padding: 10, borderRadius: 10, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(5,6,12,0.55)', color: '#fff' }} />
+          </div>
+
+          <h3 style={{ marginBottom: 20, color: '#d9b75c' }}>Zodiac Daily Messages</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 16 }}>
+            {Object.entries(siteContent).filter(([k]) => k !== 'note').map(([sign, message]) => (
+              <div key={sign} style={{ marginBottom: 16 }}>
+                <label style={{ display: 'block', fontSize: 12, color: '#9aa3bd', marginBottom: 4, textTransform: 'uppercase', letterSpacing: '0.1em' }}>{sign.charAt(0).toUpperCase() + sign.slice(1)}</label>
+                <textarea value={message} onChange={(e) => setContent({ ...siteContent, [sign]: e.target.value })} rows={3} style={{ width: '100%', padding: 10, borderRadius: 10, border: '1px solid rgba(255,255,255,0.08)', background: 'rgba(5,6,12,0.55)', color: '#fff' }} />
+              </div>
+            ))}
+          </div>
+
+          <div style={{ display: 'flex', gap: 8, marginTop: 24 }}>
+            <button className="btn btn-gold btn-sm" onClick={() => setContent(siteContent)}>Save Content</button>
+          </div>
+        </div>
       </div>
     );
-  } else if (activeTab === 'hoodoo-inquiries') {
-    content = (
-      <div>
-        <h2 style={{ fontSize: 22 }}>Hoodoo Inquiries</h2>
-        <HoodooInquiriesTable />
+  } else if (activeTab === 'promos') {
+    tabContent = (
+      <div style={{ borderRadius: 12, padding: 24, background: 'rgba(5,6,12,0.55)', marginBottom: 30 }}>
+        <h2 style={{ fontSize: 22 }}>Promo Code Management</h2>
+        <p style={{ marginBottom: 16, color: '#9aa3bd' }}>Promo code management panel</p>
+        <div style={{ display: 'flex', gap: 8, marginTop: 16 }}>
+          <button className="btn btn-gold btn-sm">Save Promo</button>
+          <button className="btn btn-line btn-sm">Cancel</button>
+        </div>
+        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <thead>
+            <tr style={{ textAlign: 'left', color: '#9aa3bd', fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.1em', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+              <th style={{ padding: 10, color: '#9aa3bd' }}>Code</th>
+              <th style={{ padding: 10 }}>Type</th>
+              <th style={{ padding: 10 }}>Value</th>
+              <th style={{ padding: 10 }}>Min Purchase</th>
+              <th style={{ padding: 10 }}>Uses</th>
+              <th style={{ padding: 10 }}>Status</th>
+              <th style={{ padding: 10 }}>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {promos.map((p: any) => (
+              <tr key={p.code} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+                <td style={{ padding: 10, fontFamily: 'monospace', fontSize: 13 }}>{p.code}</td>
+                <td style={{ padding: 10, color: '#d9b75c' }}>{p.type} {p.type === 'percent' ? '%' : '₹'}</td>
+                <td style={{ padding: 10, color: '#d9b75c', fontWeight: 600 }}>{p.value}%</td>
+                <td style={{ padding: 10 }}>{p.min}</td>
+                <td style={{ padding: 10 }}>{p.used || 0}</td>
+                <td style={{ padding: 10 }}>
+                  <span style={{ padding: '2px 8px', borderRadius: 999, fontSize: 11, background: p.active ? 'rgba(127,224,176,0.15)' : 'rgba(255,143,163,0.15)', color: p.active ? '#7fe0b0' : '#ff8fa3' }}>
+                    {p.active ? 'Active' : 'Inactive'}
+                  </span>
+                </td>
+                <td style={{ padding: 10, display: 'flex', gap: 6 }}>
+                  <button className="btn btn-line btn-sm" style={{ color: '#d9b75c' }}>Edit</button>
+                  <button className="btn btn-line btn-sm" style={{ color: '#ff8fa3' }}>Delete</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     );
-  } else if (activeTab === 'demonology-inquiries') {
-    content = (
-      <div>
-        <h2 style={{ fontSize: 22 }}>Demonology Inquiries</h2>
-        <DemonologyInquiriesTable />
+  } else if (activeTab === 'campaigns') {
+    tabContent = (
+      <div style={{ borderRadius: 12, padding: 24, background: 'rgba(5,6,12,0.55)', marginBottom: 30 }}>
+        <h2 style={{ fontSize: 22 }}>Campaigns Management</h2>
+        <p style={{ marginBottom: 16, color: '#9aa3bd' }}>Campaign management panel</p>
+        <div style={{ display: 'flex', gap: 8, marginTop: 16 }}>
+          <button className="btn btn-gold btn-sm">Save Campaign</button>
+          <button className="btn btn-line btn-sm">Cancel</button>
+        </div>
+        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <thead>
+            <tr style={{ textAlign: 'left', color: '#9aa3bd', fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.1em', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+              <th style={{ padding: 10, color: '#9aa3bd' }}>Name</th>
+              <th style={{ padding: 10 }}>Code</th>
+              <th style={{ padding: 10 }}>Benefit</th>
+              <th style={{ padding: 10 }}>Active</th>
+              <th style={{ padding: 10 }}>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {campaigns.map((c: any) => (
+              <tr key={c.code} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+                <td style={{ padding: 10 }}>{c.name}</td>
+                <td style={{ padding: 10 }}>{c.code}</td>
+                <td style={{ padding: 10 }}>{c.benefit}</td>
+                <td style={{ padding: 10 }}>
+                  <span style={{ padding: '2px 8px', borderRadius: 999, fontSize: 11, background: c.active ? 'rgba(127,224,176,0.15)' : 'rgba(255,143,163,0.15)', color: c.active ? '#7fe0b0' : '#ff8fa3' }}>
+                    {c.active ? 'Active' : 'Inactive'}
+                  </span>
+                </td>
+                <td style={{ padding: 10, display: 'flex', gap: 6 }}>
+                  <button className="btn btn-line btn-sm" style={{ color: '#d9b75c' }}>Edit</button>
+                  <button className="btn btn-line btn-sm" style={{ color: '#ff8fa3' }}>Delete</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     );
   } else {
-    // promos, campaigns, orders, leads, content — placeholder
-    content = (
+    tabContent = (
       <div style={{ padding: 40, textAlign: 'center', color: '#9aa3bd' }}>
         <h2 style={{ fontSize: 22 }}>{activeTab.charAt(0).toUpperCase() + activeTab.slice(1)}</h2>
         <p>Management panel for {activeTab} coming soon.</p>
@@ -398,7 +546,7 @@ function AdminPageInner() {
   return (
     <AdminLayout>
       {msg && <div style={{ marginBottom: 16, padding: 10, borderRadius: 8, background: msgType === 'success' ? 'rgba(127,224,176,0.15)' : 'rgba(255,143,163,0.15)', color: msgType === 'success' ? '#7fe0b0' : '#ff8fa3', border: '1px solid', borderColor: msgType === 'success' ? 'rgba(127,224,176,0.3)' : 'rgba(255,143,163,0.3)' }}>{msg}</div>}
-      {content}
+      {tabContent}
     </AdminLayout>
   );
 }

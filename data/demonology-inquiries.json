@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "name": "Test User",
+    "email": "test@example.com",
+    "interest": "Educational Sessions on the History",
+    "message": "Test inquiry for Demonology page",
+    "consent": true,
+    "status": "new",
+    "createdAt": "2026-12-04T10:33:54.893Z"
+  }
+]

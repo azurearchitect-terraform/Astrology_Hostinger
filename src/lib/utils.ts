@@ -997,5 +997,7 @@ export const CAMPAIGNS = [
     code: 'DIWALI20',
     start: new Date(Date.now() - 36e5).toISOString(),
     end: new Date(Date.now() + 5 * 864e5).toISOString(),
+    benefit: '20% off all yantras and lamps',
+    active: true,
   },
 ];

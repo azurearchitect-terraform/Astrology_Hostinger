@@ -1,0 +1,122 @@
+/* Starfield Background Styles */
+.starfield {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background:
+    radial-gradient(1200px 700px at 70% -10%, rgba(26, 63, 207, 0.15), transparent 60%),
+    radial-gradient(900px 600px at 0% 100%, rgba(26, 63, 207, 0.18), transparent 60%),
+    var(--ink);
+  overflow: hidden;
+}
+
+/* Slow twinkling stars */
+.stars, .stars2, .stars3 {
+  position: absolute;
+  top: 0;
+  left: 0; width: 100%;
+  height: 100%;
+  background: transparent;
+  animation: none;
+}
+
+.stars {
+  width: 100%;
+  height: 100%;
+  box-shadow: inset 0 0 200px #05060c;
+  z-index: 1;
+}
+
+.stars2 {
+  width: 100%;
+  height: 100%;
+  box-shadow: inset 0 0 200px #05060c;
+  z-index: 2;
+  opacity: 0.5;
+}
+
+.stars3 {
+  width: 100%;
+  height: 100%;
+  box-shadow: inset 0 0 200px #05060c;
+  z-index: 3;
+  opacity: 0.25;
+}
+
+/* Zodiac wheel - SVG-based rotating wheel */
+.zodiac-wheel {
+  width: 100%;
+  height: 100%;
+  max-width: 340px;
+  max-height: 340px;
+  z-index: 2;
+  opacity: 0.85;
+}
+
+@keyframes rotate-60s {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes rotate-120s {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes rotate-30s {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes rotate-90s {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Moon phase display */
+.moon-phase {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, #fff 40%, #d9b75c 50%, #fff 70%);
+  box-shadow: 0 0 20px rgba(217, 183, 92, 0.5);
+  z-index: 4;
+  border: 1px solid var(--line2);
+  animation: moon-pulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes moon-pulse {
+  0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+}
+
+/* Glow effects */
+.glow {
+  filter: 0 0 15px rgba(217, 183, 92, 0.3);
+}
+
+.gold-glow {
+  box-shadow: 0 0 20px rgba(217, 183, 92, 0.4);
+}
+
+.blue-glow {
+  box-shadow: 0 0 20px rgba(26, 63, 207, 0.3);
+}
+
+/* Path-specific accent colors */
+.path-astrology { --accent: var(--gold); --accent-hover: #e6c774; }
+.path-tarot { --accent: #c79bf8; --accent-hover: #d4b0ff; }
+.path-vastu { --accent: #8fd6a6; --accent-hover: #a6e4bd; }
+.path-tantra { --accent: #f5a6bd; --accent-hover: #ffc1d1; }
+.path-hoodoo { --accent: #ffad65; --accent-hover: #ffcb80; }
+.path-demonology { --accent: #89c1e4; --accent-hover: #a5e0f5; }
+
+/* Animation respects prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .zodiac-wheel { animation: none; }
+  .moon-phase { animation: none; }
+  @keyframes rotate-60s { to { transform: translate(-50%, -50%) rotate(360deg); } }
+}
