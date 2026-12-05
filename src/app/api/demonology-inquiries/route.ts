@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { readDb, writeDb } from '@/lib/db';
+import { sendInquiryNotification } from '@/lib/mail';
 import type { DemonologyInquiry } from '@/lib/types';
 
 const FILE = 'demonology-inquiries.json';
@@ -67,6 +68,15 @@ export async function POST(req: NextRequest) {
     };
 
     saveInquiries([inquiry, ...inquiries]);
+    await sendInquiryNotification({
+      type: 'Demonology',
+      name: inquiry.name,
+      email: inquiry.email,
+      phone: inquiry.phone,
+      interest: inquiry.interest,
+      message: inquiry.message,
+      createdAt: inquiry.createdAt,
+    }).catch((err) => console.error('[mail] demonology inquiry email failed:', err));
     return NextResponse.json(inquiry, { status: 201 });
   } catch (error) {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 });

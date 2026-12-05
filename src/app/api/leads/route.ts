@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { sendInquiryNotification } from '@/lib/mail';
 
 let leads: any[] = [];
 
@@ -26,6 +27,15 @@ export async function POST(req: NextRequest) {
     };
 
     leads = [lead, ...leads];
+    await sendInquiryNotification({
+      type: 'Lead',
+      name: lead.name,
+      email: lead.email,
+      phone: lead.phone,
+      interest: lead.section,
+      message: lead.problem,
+      createdAt: lead.createdAt,
+    }).catch((err) => console.error('[mail] lead inquiry email failed:', err));
     return NextResponse.json(lead, { status: 201 });
   } catch (error) {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
