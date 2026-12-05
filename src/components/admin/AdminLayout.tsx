@@ -4,6 +4,8 @@ import { ReactNode } from 'react';
 import { useApp } from '@/lib/AppContext';
 import { Container } from '@/components/layout/Container';
 import { useAdmin, AdminTab } from './AdminContext';
+import { signOut, useSession } from 'next-auth/react';
+import Link from 'next/link';
 
 const tabs: Array<{ id: AdminTab; label: string }> = [
   { id: 'dashboard', label: 'Dashboard' },
@@ -23,6 +25,7 @@ const tabs: Array<{ id: AdminTab; label: string }> = [
 export function AdminLayout({ children }: { children: ReactNode }) {
   const { toast } = useApp();
   const { activeTab, setActiveTab } = useAdmin();
+  const { data: session } = useSession();
 
   return (
     <section id="p-admin" className="relative z-10 min-h-[100vh]">
@@ -38,10 +41,19 @@ export function AdminLayout({ children }: { children: ReactNode }) {
           <div>
             <span className="eyebrow">Admin panel</span>
             <h2 style={{ fontSize: 30, marginTop: 6 }}>
-              Welcome back
+              Welcome back, {session?.user?.name || 'Admin'}
             </h2>
           </div>
-          <span className="tag">Production: email + password + 2FA</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <span className="tag">{session?.user?.role || 'admin'}</span>
+            <button
+              onClick={() => signOut({ callbackUrl: '/admin/login' })}
+              className="btn btn-line btn-sm"
+              style={{ padding: '8px 16px' }}
+            >
+              Logout
+            </button>
+          </div>
         </div>
 
         <div className="adm">
