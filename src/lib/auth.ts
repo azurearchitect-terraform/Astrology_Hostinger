@@ -1,8 +1,10 @@
 import { NextAuthOptions } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
-import { compare } from 'bcryptjs';
+import { compare, hash } from 'bcryptjs';
+import fs from 'fs';
+import path from 'path';
 
-// Admin users stored in localStorage (for demo - in production use a database)
+// Admin users stored in a JSON file (server-side only)
 export interface AdminUser {
   id: string;
   name: string;
@@ -11,7 +13,7 @@ export interface AdminUser {
   role: 'admin' | 'superadmin';
 }
 
-const STORAGE_KEY = 'ts2_admin_users';
+const ADMIN_USERS_FILE = path.join(process.cwd(), 'data', 'admin-users.json');
 
 // Default admin user (password: admin123 - should be changed on first login)
 const DEFAULT_ADMIN: AdminUser = {
@@ -22,24 +24,33 @@ const DEFAULT_ADMIN: AdminUser = {
   role: 'superadmin',
 };
 
+function ensureAdminFileExists() {
+  const dir = path.dirname(ADMIN_USERS_FILE);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+  if (!fs.existsSync(ADMIN_USERS_FILE)) {
+    fs.writeFileSync(ADMIN_USERS_FILE, JSON.stringify([DEFAULT_ADMIN], null, 2));
+  }
+}
+
 function getAdminUsers(): AdminUser[] {
-  if (typeof window === 'undefined') return [DEFAULT_ADMIN];
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      return JSON.parse(stored);
-    }
-    // Initialize with default admin
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([DEFAULT_ADMIN]));
-    return [DEFAULT_ADMIN];
+    ensureAdminFileExists();
+    const data = fs.readFileSync(ADMIN_USERS_FILE, 'utf-8');
+    const users = JSON.parse(data);
+    return Array.isArray(users) ? users : [DEFAULT_ADMIN];
   } catch {
     return [DEFAULT_ADMIN];
   }
 }
 
 function saveAdminUsers(users: AdminUser[]) {
-  if (typeof window !== 'undefined') {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+  try {
+    ensureAdminFileExists();
+    fs.writeFileSync(ADMIN_USERS_FILE, JSON.stringify(users, null, 2));
+  } catch (error) {
+    console.error('Failed to save admin users:', error);
   }
 }
 
@@ -104,7 +115,7 @@ export const authOptions: NextAuthOptions = {
   secret: process.env.NEXTAUTH_SECRET || 'tattva-sangam-admin-secret-change-in-production',
 };
 
-// Helper functions for admin management
+// Helper functions for admin management (server-side only)
 export async function createAdminUser(email: string, password: string, name: string, role: 'admin' | 'superadmin' = 'admin') {
   const users = getAdminUsers();
 
@@ -112,8 +123,7 @@ export async function createAdminUser(email: string, password: string, name: str
     throw new Error('User with this email already exists');
   }
 
-  const bcrypt = await import('bcryptjs');
-  const passwordHash = await bcrypt.hash(password, 12);
+  const passwordHash = await hash(password, 12);
 
   const newUser: AdminUser = {
     id: String(Date.now()),
@@ -137,9 +147,7 @@ export async function changePassword(userId: string, newPassword: string) {
     throw new Error('User not found');
   }
 
-  const bcrypt = await import('bcryptjs');
-  const passwordHash = await bcrypt.hash(newPassword, 12);
-
+  const passwordHash = await hash(newPassword, 12);
   users[userIndex].passwordHash = passwordHash;
   saveAdminUsers(users);
 }

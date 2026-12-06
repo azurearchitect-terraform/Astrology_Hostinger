@@ -1,0 +1,9 @@
+[
+  {
+    "id": "1",
+    "name": "Admin",
+    "email": "admin@tattvasangam.com",
+    "passwordHash": "$2b$12$zjarO7O6gGEt.7VdQNNUVO9O0hQPOBrvKkRTrhBDxF3lJ3wu4XMJa",
+    "role": "superadmin"
+  }
+]
