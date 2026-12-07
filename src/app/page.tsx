@@ -74,30 +74,28 @@ export default function HomePage() {
         <script
           type="application/ld+json"
         >
-        {
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          "name": "Tattva Sangam",
-          "description": "A house of spiritual guidance. Astrology and Tarot readings, Vastu for your space, respectful study of Tantra, Hoodoo and Demonology. Consult, book, find sacred objects.",
-          "url": "https://tattvasangam.com",
-          "logo": "https://tattvasangam.com/logo.png",
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+91-9876543210",
-            "contactType": "customer service"
-          },
-          "sameAs": [
-            "https://facebook.com/tattvasangam",
-            "https://instagram.com/tattvasangam",
-            "https://twitter.com/tattvasangam"
-          ]
-        }
+        {`
+          {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Tattva Sangam",
+            "description": "A house of spiritual guidance. Astrology and Tarot readings, Vastu for your space, respectful study of Tantra, Hoodoo and Demonology. Consult, book, find sacred objects.",
+            "url": "https://tattvasangam.com",
+            "logo": "https://tattvasangam.com/logo.png",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+91-9876543210",
+              "contactType": "customer service"
+            },
+            "sameAs": [
+              "https://facebook.com/tattvasangam",
+              "https://instagram.com/tattvasangam",
+              "https://twitter.com/tattvasangam"
+            ]
+          }
+        `}
         </script>
       </Head>
-      <Container>
-
-  return (
-    <section id="p-home" className="min-h-screen">
       <Container>
         {/* Hero */}
         <div className="hero-section">
