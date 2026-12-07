@@ -11,12 +11,57 @@ export const metadata: Metadata = {
   title: 'Tattva Sangam | Astrology, Tarot, Vastu, Tantra, Hoodoo, Demonology',
   description:
     'A house of spiritual guidance. Astrology and Tarot readings, Vastu for your space, respectful study of Tantra, Hoodoo and Demonology. Consult, book, find sacred objects.',
+  alternates: {
+    canonical: 'https://tattvasangam.com',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': ['Organization', 'LocalBusiness'],
+        '@id': 'https://tattvasangam.com/#organization',
+        'name': 'Tattva Sangam',
+        'description': 'A house of spiritual guidance offering Astrology, Tarot, Vastu Shastra, Tantra, Hoodoo, and Demonology consultations and sacred objects.',
+        'url': 'https://tattvasangam.com',
+        'logo': 'https://tattvasangam.com/logo.png',
+        'email': 'contact@tattvasangam.com',
+        'telephone': '+91-9876543210',
+        'address': {
+          '@type': 'PostalAddress',
+          'addressLocality': 'Pune',
+          'addressRegion': 'Maharashtra',
+          'addressCountry': 'IN'
+        },
+        'sameAs': [
+          'https://facebook.com/tattvasangam',
+          'https://instagram.com/tattvasangam',
+          'https://twitter.com/tattvasangam'
+        ]
+      },
+      {
+        '@type': 'WebSite',
+        '@id': 'https://tattvasangam.com/#website',
+        'url': 'https://tattvasangam.com',
+        'name': 'Tattva Sangam',
+        'publisher': {
+          '@id': 'https://tattvasangam.com/#organization'
+        }
+      }
+    ]
+  };
+
   return (
     <html lang="en" className="scroll-smooth">
-      <head />
+      <head>
+        <link rel="canonical" href="https://tattvasangam.com" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className={inter.className + ' bg-ink text-text min-h-screen'}>
         <SessionProviders>
           <AppProvider>
