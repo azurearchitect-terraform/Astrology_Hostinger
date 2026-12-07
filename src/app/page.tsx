@@ -1,14 +1,8 @@
-'use client';
-
-import { useApp } from '@/lib/AppContext';
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { money } from '@/lib/utils';
 import { ZodiacWheel } from '@/components/ui/ZodiacWheel';
 import { MoonPhase } from '@/components/ui/MoonPhase';
 import { Container } from '@/components/layout/Container';
 import { DisclaimerStrip } from '@/components/ui/DisclaimerStrip';
-import Head from 'next/head';
 
 const PATHS = [
   { label: 'Astrology', href: '/astrology', forLabel: 'Life path & timing', color: 'var(--accent-astrology)' },
@@ -17,15 +11,6 @@ const PATHS = [
   { label: 'Tantra', href: '/tantra', forLabel: 'Energy & ritual', color: '#f5a6bd' },
   { label: 'Hoodoo', href: '/hoodoo', forLabel: 'Protection & clearing', color: '#ffad65' },
   { label: 'Demonology', href: '/demonology', forLabel: 'Study & boundaries', color: '#89c1e4' },
-];
-
-const CHOICES = [
-  { label: 'Love', path: 'tantra' },
-  { label: 'Career timing', path: 'astrology' },
-  { label: 'Home or workplace', path: 'vastu' },
-  { label: 'Feeling drained', path: 'hoodoo' },
-  { label: 'Daily practice', path: 'tarot' },
-  { label: 'Something unexplained', path: 'demonology' },
 ];
 
 const PRODUCTS = [
@@ -41,61 +26,14 @@ const TESTIMONIALS = [
   { quote: 'Honest Vastu guidance with practical steps — no fear, no expensive remedies.', name: 'Sneha Rao', city: 'Chennai, India', service: 'Vastu consultation' },
 ];
 
+export const metadata = {
+  title: 'Tattva Sangam | Astrology, Tarot, Vastu, Tantra, Hoodoo, Demonology',
+  description: 'A house of spiritual guidance. Astrology and Tarot readings, Vastu for your space, respectful study of Tantra, Hoodoo and Demonology. Consult, book, find sacred objects.',
+};
+
 export default function HomePage() {
-  const { products: ctxProducts, addToCart, cart } = useApp();
-  const cartCount = cart.reduce((s, i) => s + i.qty, 0);
-  const [products, setProducts] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
-
-  useEffect(() => {
-    let mounted = true;
-    async function load() {
-      try {
-        const res = await fetch('/api/products');
-        const data = await res.json();
-        if (mounted) setProducts(Array.isArray(data) ? data : ctxProducts);
-      } catch {
-        if (mounted) setProducts(ctxProducts);
-      } finally {
-        if (mounted) setLoading(false);
-      }
-    }
-    load();
-    return () => { mounted = false; };
-  }, [ctxProducts]);
-
-  const recommendedPath = selectedChoice ? CHOICES.find(c => c.label === selectedChoice)?.path : null;
-  const featured = products.filter((p: any) => p.featured && p.active);
-
   return (
     <section id="p-home" className="min-h-screen">
-      <Head>
-        <script
-          type="application/ld+json"
-        >
-        {`
-          {
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": "Tattva Sangam",
-            "description": "A house of spiritual guidance. Astrology and Tarot readings, Vastu for your space, respectful study of Tantra, Hoodoo and Demonology. Consult, book, find sacred objects.",
-            "url": "https://tattvasangam.com",
-            "logo": "https://tattvasangam.com/logo.png",
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "telephone": "+91-9876543210",
-              "contactType": "customer service"
-            },
-            "sameAs": [
-              "https://facebook.com/tattvasangam",
-              "https://instagram.com/tattvasangam",
-              "https://twitter.com/tattvasangam"
-            ]
-          }
-        `}
-        </script>
-      </Head>
       <Container>
         {/* Hero */}
         <div className="hero-section">
@@ -114,7 +52,7 @@ export default function HomePage() {
               <Link href="/astrology" className="btn btn-gold">
                 Find your path
               </Link>
-              <button className="btn btn-line btn-sm">Ask a free question</button>
+              <Link href="/contact" className="btn btn-line btn-sm">Ask a free question</Link>
             </div>
             <div style={{ marginTop: 16, fontSize: 13, color: 'var(--muted)' }}>
               <Link href="/about" style={{ marginRight: 20 }}>About</Link>
@@ -180,35 +118,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Guided Prompt */}
-        <div className="guided-prompt">
-          <h2>What is weighing on you tonight?</h2>
-          <div className="choice-chips">
-            {CHOICES.map((c) => (
-              <button
-                key={c.label}
-                onClick={() => setSelectedChoice(c.label)}
-                className={`choice-chip ${selectedChoice === c.label ? 'selected' : ''}`}
-              >
-                {c.label}
-              </button>
-            ))}
-          </div>
-          {selectedChoice && recommendedPath && (
-            <div style={{ marginTop: 24, textAlign: 'center' }}>
-              <p style={{ fontSize: 15, color: 'var(--muted)', marginBottom: 12 }}>Recommended path:</p>
-              <Link
-                href={`/${recommendedPath}`}
-                className="btn btn-gold btn-sm"
-                style={{ marginBottom: 12 }}
-              >
-                Open {recommendedPath.charAt(0).toUpperCase() + recommendedPath.slice(1)}
-              </Link>
-              <button className="btn btn-line btn-sm">Ask a free question</button>
-            </div>
-          )}
-        </div>
-
         {/* Meet Your Guide */}
         <div className="guide-section" style={{ margin: '80px 0' }}>
           <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 34, fontWeight: 300, marginBottom: 16, color: 'var(--text)', textAlign: 'center' }}>Meet your guide</h2>
@@ -272,15 +181,13 @@ export default function HomePage() {
         <section className="shop-teaser" style={{ margin: '80px 0' }}>
           <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 34, fontWeight: 300, marginBottom: 24, color: 'var(--text)', textAlign: 'center' }}>Sacred objects</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>
-            {(loading ? [] : featured.length > 0 ? featured.slice(0, 4) : PRODUCTS).map((p, i) => (
+            {PRODUCTS.map((p, i) => (
               <div key={i} className="glass" style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 2 }}>{p.category || 'Sacred Object'}</div>
-                <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text)' }}>{p.name || 'Sacred Object ' + (i + 1)}</div>
-                <div style={{ fontSize: 17, color: 'var(--gold)', fontWeight: 600 }}>
-                  {p.price || ('₹' + (799 + i * 100))}
-                </div>
-                <div style={{ fontSize: 12, color: '#7fe0b0', marginTop: 4 }}>In stock</div>
-                <button className="btn btn-line btn-sm" style={{ marginTop: 8, width: '100%' }} onClick={() => addToCart(1)}>Add to basket</button>
+                <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 2 }}>{p.category}</div>
+                <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text)' }}>{p.name}</div>
+                <div style={{ fontSize: 17, color: 'var(--gold)', fontWeight: 600 }}>{p.price}</div>
+                <div style={{ fontSize: 12, color: '#7fe0b0', marginTop: 4 }}>{p.stock}</div>
+                <Link href="/shop" className="btn btn-line btn-sm" style={{ marginTop: 8, width: '100%', textAlign: 'center' }}>View on shelf</Link>
               </div>
             ))}
           </div>
@@ -288,9 +195,6 @@ export default function HomePage() {
             <Link href="/shop" className="btn btn-line btn-sm">See the full shelf</Link>
           </div>
         </section>
-
-        {/* Campaign Band */}
-        <CampaignBand />
 
         {/* Free Consultation Form */}
         <section id="free-question" className="consultation-section" style={{ margin: '80px 0' }}>
@@ -308,7 +212,7 @@ export default function HomePage() {
                 I am 18+ and consent to share my details for a free guidance response.
               </label>
             </div>
-            <button className="btn btn-gold btn-sm" style={{ width: '100%' }}>Send your question</button>
+            <Link href="/contact" className="btn btn-gold btn-sm" style={{ width: '100%', display: 'block', textAlign: 'center' }}>Send your question</Link>
           </div>
           <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12, marginBottom: 40 }}>
             <a href="mailto:contact@tattvasangam.com">contact@tattvasangam.com</a> |
@@ -335,36 +239,5 @@ export default function HomePage() {
         </section>
       </Container>
     </section>
-  );
-}
-
-/* Campaign Band Component */
-function CampaignBand() {
-  const { campaigns } = useApp();
-  const now = new Date();
-
-  // Find active campaign (within date range)
-  const activeCampaign = campaigns.find((c: any) => {
-    const start = new Date(c.start);
-    const end = new Date(c.end);
-    return now >= start && now <= end && c.active;
-  });
-
-  if (!activeCampaign) {
-    return null;
-  }
-
-  // Calculate remaining days
-  const endDate = new Date(activeCampaign.end);
-  const diffTime = Math.max(0, endDate.getTime() - now.getTime());
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-  return (
-    <div className="campaign-band">
-      <span className="campaign-code">{activeCampaign.code}</span>
-      <p className="campaign-text">
-        {activeCampaign.benefit || '20% off'} all yantras and lamps. <em>Ends in <span className="campaign-countdown">{diffDays > 0 ? diffDays : 'ends today'}</span></em>.
-      </p>
-    </div>
   );
 }
