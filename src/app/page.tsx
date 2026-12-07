@@ -40,7 +40,7 @@ export default function HomePage() {
           <div className="hero-content">
             <span className="hero-eyebrow">A house of spiritual guidance</span>
             <h1 className="hero-headline">
-              Astrology Services and Guidance by Tattvasangam
+              Tattva Sangam: Astrology, Spirituality, and Vedic Wisdom
             </h1>
             <p className="hero-eyebrow" style={{ fontStyle: 'italic', marginTop: 4, marginBottom: 12 }}>Six paths of ancient wisdom</p>
             <p className="hero-lead">
