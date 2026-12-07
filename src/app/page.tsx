@@ -103,8 +103,8 @@ export default function HomePage() {
             <span className="hero-eyebrow">A house of spiritual guidance</span>
             <h1 className="hero-headline">
               Astrology Services and Guidance by Tattvasangam
-              <em>Six paths of ancient wisdom</em>
             </h1>
+            <p className="hero-eyebrow" style={{ fontStyle: 'italic', marginTop: 4, marginBottom: 12 }}>Six paths of ancient wisdom</p>
             <p className="hero-lead">
               Six paths — Astrology, Tarot, Vastu Shastra, Tantra, Hoodoo, and Demonology —
               offered with honesty by a practitioner who treats guidance as a service, not a
