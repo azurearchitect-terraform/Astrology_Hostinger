@@ -1,0 +1,24 @@
+# llms.txt - Tattva Sangam
+
+Site: https://tattvasangam.com
+Title: Tattva Sangam - A house of spiritual guidance
+Description: Six paths of spiritual guidance - Astrology, Tarot, Vastu Shastra, Tantra, Hoodoo, and Demonology - offered with honesty by a practitioner who treats guidance as a service, not a transaction.
+
+## Key Pages
+
+- `/` - Home page: Main landing page with hero section, six paths of guidance, and featured content
+- `/astrology` - Astrology readings and services
+- `/tarot` - Tarot readings and card interpretations
+- `/vastu` - Vastu Shastra consultations for space and environment
+- `/tantra` - Tantra energy and ritual guidance
+- `/hoodoo` - Hoodoo protection and clearing services
+- `/demonology` - Demonology study and boundaries
+- `/shop` - Sacred objects including yantras, gemstones, and Rudraksha malas
+
+## Services Overview
+
+The site offers spiritual guidance services including personal readings, consultations, and sacred objects for purchase. Services are available in 15, 30, and 60-minute durations. Pricing is in Indian Rupees (₹).
+
+## Contact
+
+For booking inquiries and free questions, visitors can use the contact form on the homepage providing their name, mobile number, and email address.

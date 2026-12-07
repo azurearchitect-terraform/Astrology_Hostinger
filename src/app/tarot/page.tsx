@@ -517,27 +517,7 @@ function ClosingCTA({ onBookClick }: { onBookClick: () => void }) {
 // ============================================================
 // COMPONENT: Disclaimer Strip
 // ============================================================
-function DisclaimerStrip() {
-  return (
-    <div style={{
-      margin: '32px -24px 0',
-      background: 'rgba(5, 6, 12, 0.8)',
-      borderRadius: '0 0 16px 16px',
-      border: '1px solid rgba(255, 255, 255, 0.04)',
-      padding: '12px 24px',
-      fontSize: '12px',
-      color: '#9aa3bd',
-      lineHeight: 1.5,
-    }}>
-      <span style={{ fontWeight: 500, color: '#d9b75c' }}>
-        Tarot readings are for guidance and self-reflection only, honouring the tradition's symbolic and psychological roots.
-      </span>
-      <span style={{ marginLeft: '12px' }}>
-        No outcomes are guaranteed, and nothing here is a substitute for medical, legal, psychological or financial advice.
-      </span>
-    </div>
-  );
-}
+import { DisclaimerStrip } from '@/components/ui/DisclaimerStrip';
 
 // ============================================================
 // MAIN PAGE COMPONENT

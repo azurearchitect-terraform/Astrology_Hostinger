@@ -1,44 +1,19 @@
-import { withAuth } from 'next-auth/middleware';
 import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
 
-export default withAuth(
-  function middleware(req) {
-    const token = req.nextauth.token;
-    const path = req.nextUrl.pathname;
+export function middleware(request: NextRequest) {
+  const response = NextResponse.next();
 
-    // Allow login page without auth
-    if (path === '/admin/login') {
-      return NextResponse.next();
-    }
-
-    // Check if user has admin role
-    if (!token || (token.role !== 'admin' && token.role !== 'superadmin')) {
-      const url = new URL('/admin/login', req.url);
-      url.searchParams.set('callbackUrl', path);
-      return NextResponse.redirect(url);
-    }
-
-    return NextResponse.next();
-  },
-  {
-    callbacks: {
-      authorized: ({ token, req }) => {
-        const path = req.nextUrl.pathname;
-
-        // Allow login page without auth
-        if (path === '/admin/login') {
-          return true;
-        }
-
-        // Require valid token with admin role for all other admin routes
-        return !!token && (token.role === 'admin' || token.role === 'superadmin');
-      },
-    },
+  // Add Link headers for agent readiness
+  if (request.nextUrl.pathname === '/') {
+    response.headers.set('Link', '</llms.txt>; rel="alternate title"');
+    response.headers.set('Link', '</sitemap.xml>; rel=sitemap');
+    response.headers.set('Link', '</robots.txt>; rel=robots');
   }
-);
+
+  return response;
+}
 
 export const config = {
-  matcher: [
-    '/admin/:path*',
-  ],
+  matcher: ['/', '/((?!api|_next|.*\\..*$).*)'],
 };

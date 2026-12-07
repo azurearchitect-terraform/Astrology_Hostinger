@@ -1393,27 +1393,7 @@ function InquiryFormSection({ initialInterest }: { initialInterest?: string }) {
 // ============================================================
 // COMPONENT: Disclaimer Strip
 // ============================================================
-function DisclaimerStrip() {
-  return (
-    <div style={{
-      margin: '32px -24px 0',
-      background: 'rgba(5, 6, 12, 0.9)',
-      borderRadius: '0 0 16px 16px',
-      border: '1px solid rgba(255, 255, 255, 0.04)',
-      padding: '12px 24px',
-      fontSize: '12px',
-      color: '#9aa3bd',
-      lineHeight: 1.5,
-    }}>
-      <span style={{ fontWeight: 600, color: '#89c1e4' }}>
-        Demonology content on this site is offered for historical study, cultural understanding and protective guidance.
-      </span>
-      <span style={{ marginLeft: '12px' }}>
-        It is not medical, psychological, legal or religious counsel. If you are in distress or crisis, please contact a qualified professional or an emergency service in your area. No supernatural outcomes are claimed or guaranteed.
-      </span>
-    </div>
-  );
-}
+import { DisclaimerStrip } from '@/components/ui/DisclaimerStrip';
 
 // ============================================================
 // MAIN PAGE COMPONENT

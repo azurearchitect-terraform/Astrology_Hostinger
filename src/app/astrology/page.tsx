@@ -82,8 +82,8 @@ export default function AstrologyPage() {
           </div>
         </div>
 
-        {/* Matchmaking & Compatibility Navigation Hub */}
-        <div className="sec" style={{ paddingTop: '10px', paddingBottom: '96px' }}>
+        {/* Matchmaking & Compatibility Navigation Hub - Hidden */}
+        <div className="sec" style={{ paddingTop: '10px', paddingBottom: '96px', display: 'none' }}>
           <div className="sec-h center">
             <span className="eyebrow">Advanced Astrological Tools</span>
             <h2>Explore Relationships & Synergy</h2>
@@ -145,7 +145,8 @@ export default function AstrologyPage() {
           </div>
         </div>
 
-        <div className="sec" id="free-kundli">
+        {/* Free Kundli section - Hidden */}
+        <div className="sec" id="free-kundli" style={{ display: 'none' }}>
           <div className="sec-h center">
             <span className="eyebrow">Free Kundli</span>
             <h2>Generate Your Birth Chart</h2>
@@ -258,12 +259,33 @@ export default function AstrologyPage() {
           </div>
         </div>
 
-        <div className="sec" id="book-astro">
-          <div className="sec-h">
-            <span className="eyebrow">Book</span>
-            <h2>Choose your <em>time with the chart</em></h2>
+        {/* Personal Consultation - FIRST */}
+        <div className="sec" id="consult-astrology">
+          <div className="sec-h center">
+            <span className="eyebrow">Personal consultation</span>
+            <h2>Your first question is free</h2>
           </div>
-          <div className="glass" style={{ padding: '34px' }}>
+          <div className="glass form" style={{ padding: '40px', maxWidth: '700px', margin: '0 auto' }}>
+            <h3 style={{ textAlign: 'center', marginBottom: '24px' }}>Tell me what is on your mind</h3>
+            <form onSubmit={(e) => { e.preventDefault(); setToast({ message: 'Received. I will reply within 24 hours.', visible: true }); }}>
+              <div className="row">
+                <div className="field"><label>Name</label><input name="name" required placeholder="Your name" /></div>
+                <div className="field"><label>Mobile</label><input name="phone" required pattern="[6-9][0-9]{9}" placeholder="10-digit mobile" /></div>
+              </div>
+              <div className="field"><label>Email</label><input name="email" type="email" required placeholder="you@email.com" /></div>
+              <div className="field"><label>Your question</label><textarea name="question" required placeholder="What would you like to know?" /></div>
+              <button className="btn btn-gold" type="submit" style={{ width: '100%', marginTop: '16px' }}>Send my free question</button>
+            </form>
+          </div>
+        </div>
+
+        {/* Book Section - SECOND, with big "Book" word */}
+        <div className="sec" id="book-astro">
+          <div className="sec-h center" style={{ marginBottom: '48px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <span className="eyebrow" style={{ fontSize: 'clamp(36px, 5vw, 56px)', fontWeight: 800, color: 'var(--gold2)', letterSpacing: '0.1em', display: 'block', marginBottom: '16px', textAlign: 'center' }}>Book</span>
+            <h2 style={{ fontSize: 'clamp(24px, 3.5vw, 36px)', fontWeight: 300, textAlign: 'center', margin: '0 0 12px 0', marginTop: '8px' }}>Choose your <em>time with the chart</em></h2>
+          </div>
+          <div className="glass" style={{ padding: '34px', maxWidth: '700px', margin: '0 auto' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginBottom: '20px' }}>
               {[{ label: '15 min', price: '₹499', dur: 15 }, { label: '30 min', price: '₹999', dur: 30 }, { label: '60 min', price: '₹1,799', dur: 60 }].map((d) => (
                 <div key={d.dur} className="glass" onClick={() => setDur(d.dur)} style={{ padding: '18px', textAlign: 'center', cursor: 'pointer', border: '1px solid ' + (dur === d.dur ? 'var(--gold)' : 'var(--line2)'), borderRadius: '16px', background: dur === d.dur ? 'rgba(217,183,92,0.15)' : 'rgba(5,6,12,.45)', transition: '.2s' }}>
@@ -279,27 +301,8 @@ export default function AstrologyPage() {
                 {['10:00', '10:30', '11:00', '11:30', '12:00', '15:00', '15:30', '16:00', '16:30', '17:00', '18:00', '18:30', '19:00'].map((s) => <option key={s} value={s} style={{ background: 'rgba(5,6,12,.95)', color: '#fff' }}>{s}</option>)}
               </select>
             </div>
-            <div style={{ padding: '16px 18px', borderRadius: '14px', background: 'rgba(5,6,12,.5)', border: '1px solid var(--line2)', marginTop: '16px', fontSize: '14px' }}>Astrology · {dur} min · {slot || 'pick a slot'} · <strong>₹{dur === 15 ? 499 : dur === 60 ? 1799 : 999}</strong></div>
+            <div style={{ padding: '16px 18px', borderRadius: '14px', background: 'rgba(5,6,12,.5)', border: '1px solid var(--line2)', marginTop: '16px', fontSize: '14px', textAlign: 'center' }}>Astrology · {dur} min · {slot || 'pick a slot'} · <strong>₹{dur === 15 ? 499 : dur === 60 ? 1799 : 999}</strong></div>
             <button className="btn btn-gold" style={{ width: '100%', marginTop: '16px' }}>Pay and confirm booking</button>
-          </div>
-        </div>
-
-        <div className="sec">
-          <div className="sec-h center">
-            <span className="eyebrow">Personal consultation</span>
-            <h2>Your first question is free</h2>
-          </div>
-          <div className="glass form" style={{ padding: '40px' }}>
-            <h3>Tell me what is on your mind</h3>
-            <form onSubmit={(e) => { e.preventDefault(); setToast({ message: 'Received. I will reply within 24 hours.', visible: true }); }}>
-              <div className="row">
-                <div className="field"><label>Name</label><input name="name" required placeholder="Your name" /></div>
-                <div className="field"><label>Mobile</label><input name="phone" required pattern="[6-9][0-9]{9}" placeholder="10-digit mobile" /></div>
-              </div>
-              <div className="field"><label>Email</label><input name="email" type="email" required placeholder="you@email.com" /></div>
-              <div className="field"><label>Your question</label><textarea name="question" required placeholder="What would you like to know?" /></div>
-              <button className="btn btn-gold" type="submit" style={{ width: '100%', marginTop: '16px' }}>Send my free question</button>
-            </form>
           </div>
         </div>
       </Container>

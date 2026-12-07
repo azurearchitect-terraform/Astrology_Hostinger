@@ -7,6 +7,8 @@ import { money } from '@/lib/utils';
 import { ZodiacWheel } from '@/components/ui/ZodiacWheel';
 import { MoonPhase } from '@/components/ui/MoonPhase';
 import { Container } from '@/components/layout/Container';
+import { DisclaimerStrip } from '@/components/ui/DisclaimerStrip';
+import Head from 'next/head';
 
 const PATHS = [
   { label: 'Astrology', href: '/astrology', forLabel: 'Life path & timing', color: 'var(--accent-astrology)' },
@@ -68,13 +70,42 @@ export default function HomePage() {
 
   return (
     <section id="p-home" className="min-h-screen">
+      <Head>
+        <script
+          type="application/ld+json"
+        >
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "Tattva Sangam",
+          "description": "A house of spiritual guidance. Astrology and Tarot readings, Vastu for your space, respectful study of Tantra, Hoodoo and Demonology. Consult, book, find sacred objects.",
+          "url": "https://tattvasangam.com",
+          "logo": "https://tattvasangam.com/logo.png",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-9876543210",
+            "contactType": "customer service"
+          },
+          "sameAs": [
+            "https://facebook.com/tattvasangam",
+            "https://instagram.com/tattvasangam",
+            "https://twitter.com/tattvasangam"
+          ]
+        }
+        </script>
+      </Head>
+      <Container>
+
+  return (
+    <section id="p-home" className="min-h-screen">
       <Container>
         {/* Hero */}
         <div className="hero-section">
           <div className="hero-content">
             <span className="hero-eyebrow">A house of spiritual guidance</span>
             <h1 className="hero-headline">
-              The sky has been speaking. <em>Learn to listen.</em>
+              Tattva Sangam — Spiritual Guidance
+              <em>Six paths of ancient wisdom</em>
             </h1>
             <p className="hero-lead">
               Six paths — Astrology, Tarot, Vastu Shastra, Tantra, Hoodoo, and Demonology —
@@ -86,6 +117,11 @@ export default function HomePage() {
                 Find your path
               </Link>
               <button className="btn btn-line btn-sm">Ask a free question</button>
+            </div>
+            <div style={{ marginTop: 16, fontSize: 13, color: 'var(--muted)' }}>
+              <a href="/about" style={{ marginRight: 20 }}>About</a>
+              <a href="/contact" style={{ marginRight: 20 }}>Contact</a>
+              <a href="/terms">Terms</a>
             </div>
             <div className="hero-labels">
               {PATHS.map((p) => (
@@ -275,9 +311,11 @@ export default function HomePage() {
             </div>
             <button className="btn btn-gold btn-sm" style={{ width: '100%' }}>Send your question</button>
           </div>
-          <p style={{ fontSize: 12, color: 'var(--muted)', textAlign: 'center', marginTop: 16 }}>
-            Guidance only. Not medical, legal, or financial advice. No guaranteed outcomes.
-          </p>
+          <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12 }}>
+            <a href="mailto:contact@tattvasangam.com">contact@tattvasangam.com</a> |
+            <a href="tel:+919876543210">+91 98765 43210</a>
+          </div>
+          <DisclaimerStrip />
         </section>
       </Container>
     </section>
