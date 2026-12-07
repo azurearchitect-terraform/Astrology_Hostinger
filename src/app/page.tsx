@@ -102,7 +102,7 @@ export default function HomePage() {
           <div className="hero-content">
             <span className="hero-eyebrow">A house of spiritual guidance</span>
             <h1 className="hero-headline">
-              Tattva Sangam — Spiritual Guidance
+              Astrology Services and Guidance by Tattvasangam
               <em>Six paths of ancient wisdom</em>
             </h1>
             <p className="hero-lead">
@@ -117,9 +117,10 @@ export default function HomePage() {
               <button className="btn btn-line btn-sm">Ask a free question</button>
             </div>
             <div style={{ marginTop: 16, fontSize: 13, color: 'var(--muted)' }}>
-              <a href="/about" style={{ marginRight: 20 }}>About</a>
-              <a href="/contact" style={{ marginRight: 20 }}>Contact</a>
-              <a href="/terms">Terms</a>
+              <Link href="/about" style={{ marginRight: 20 }}>About</Link>
+              <Link href="/contact" style={{ marginRight: 20 }}>Contact</Link>
+              <Link href="/terms" style={{ marginRight: 20 }}>Terms</Link>
+              <Link href="/privacy">Privacy</Link>
             </div>
             <div className="hero-labels">
               {PATHS.map((p) => (
