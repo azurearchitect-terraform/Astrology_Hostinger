@@ -14,6 +14,8 @@ const NAV_ITEMS = [
   { label: 'Hoodoo', href: '/hoodoo', key: 'hoodoo' },
   { label: 'Demonology', href: '/demonology', key: 'demonology' },
   { label: 'Sacred Objects', href: '/shop', key: 'shop' },
+  { label: 'About', href: '/about', key: 'about' },
+  { label: 'Contact', href: '/contact', key: 'contact' },
 ];
 
 export function Header({ cartCount }: { cartCount: number }) {

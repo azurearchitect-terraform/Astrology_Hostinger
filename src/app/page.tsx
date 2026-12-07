@@ -310,10 +310,27 @@ export default function HomePage() {
             </div>
             <button className="btn btn-gold btn-sm" style={{ width: '100%' }}>Send your question</button>
           </div>
-          <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12 }}>
+          <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12, marginBottom: 40 }}>
             <a href="mailto:contact@tattvasangam.com">contact@tattvasangam.com</a> |
             <a href="tel:+919876543210">+91 98765 43210</a>
           </div>
+
+          {/* Trust & Navigation Links */}
+          <div style={{ margin: '40px 0', textAlign: 'center', padding: '30px', borderRadius: 20, border: '1px solid var(--line2)', background: 'rgba(255,255,255,0.02)' }}>
+            <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 24, fontWeight: 300, marginBottom: 16, color: 'var(--text)' }}>
+              About, Contact & Legal Information
+            </h3>
+            <p style={{ fontSize: 14, color: 'var(--muted)', marginBottom: 20 }}>
+              Learn more about our practice, get in touch, or review our terms and privacy policy.
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: 16, flexWrap: 'wrap' }}>
+              <Link href="/about" className="btn btn-line btn-sm">About Us</Link>
+              <Link href="/contact" className="btn btn-line btn-sm">Contact Us</Link>
+              <Link href="/terms" className="btn btn-line btn-sm">Terms of Service</Link>
+              <Link href="/privacy" className="btn btn-line btn-sm">Privacy Policy</Link>
+            </div>
+          </div>
+
           <DisclaimerStrip />
         </section>
       </Container>
