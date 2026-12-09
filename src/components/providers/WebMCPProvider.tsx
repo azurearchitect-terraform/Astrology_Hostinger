@@ -29,15 +29,24 @@ export function WebMCPProvider() {
               name: { type: 'string', description: 'Seeker name' },
               email: { type: 'string', description: 'Seeker email address' },
               phone: { type: 'string', description: 'Seeker mobile number' },
-              question: { type: 'string', description: 'The spiritual question or inquiry' }
+              question: { type: 'string', description: 'The spiritual question or inquiry' },
+              section: { type: 'string', description: 'Category of inquiry (astrology, tarot, vastu, tantra, hoodoo, demonology)' }
             },
-            required: ['name', 'email', 'question']
+            required: ['name', 'email', 'question', 'section']
           },
           execute: async (args) => {
+            // Map tool args to API expected fields
+            const apiArgs = {
+              name: args.name,
+              phone: args.phone || '',
+              email: args.email,
+              problem: args.question,
+              section: args.section
+            };
             const res = await fetch('/api/leads', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(args)
+              body: JSON.stringify(apiArgs)
             });
             return await res.json();
           }
@@ -53,8 +62,12 @@ export function WebMCPProvider() {
               category: { type: 'string', description: 'Optional category filter (Yantra, Gemstone, Rudraksha, Oil)' }
             }
           },
-          execute: async () => {
-            const res = await fetch('/api/products');
+          execute: async (args) => {
+            const url = new URL('/api/products', window.location.origin);
+            if (args.category) {
+              url.searchParams.set('category', args.category);
+            }
+            const res = await fetch(url);
             return await res.json();
           }
         });

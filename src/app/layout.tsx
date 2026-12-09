@@ -75,15 +75,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                       properties: {
                         name: { type: 'string', description: 'Seeker name' },
                         email: { type: 'string', description: 'Seeker email address' },
-                        question: { type: 'string', description: 'The spiritual question' }
+                        phone: { type: 'string', description: 'Seeker mobile number' },
+                        question: { type: 'string', description: 'The spiritual question or inquiry' },
+                        section: { type: 'string', description: 'Category of inquiry (astrology, tarot, vastu, tantra, hoodoo, demonology)' }
                       },
-                      required: ['name', 'email', 'question']
+                      required: ['name', 'email', 'phone', 'question', 'section']
                     },
                     execute: async (args) => {
+                      const apiArgs = {
+                        name: args.name,
+                        phone: args.phone || '',
+                        email: args.email,
+                        problem: args.question,
+                        section: args.section
+                      };
                       const res = await fetch('/api/leads', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(args)
+                        body: JSON.stringify(apiArgs)
                       });
                       return await res.json();
                     }
