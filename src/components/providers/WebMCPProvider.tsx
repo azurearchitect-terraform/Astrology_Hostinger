@@ -2,79 +2,231 @@
 
 import { useEffect } from 'react';
 
+type AskQuestionInput = {
+  name: string;
+  email: string;
+  phone: string;
+  question: string;
+  section?: string;
+};
+
+type ModelContext = {
+  registerTool: (
+    tool: Record<string, unknown>,
+    options?: { signal?: AbortSignal }
+  ) => void | Promise<void>;
+};
+
+type WebMCPTool = {
+  name: string;
+  description: string;
+  inputSchema: Record<string, unknown>;
+  execute: (args: AskQuestionInput) => Promise<unknown>;
+  annotations?: {
+    readOnlyHint?: boolean;
+    destructiveHint?: boolean;
+    idempotentHint?: boolean;
+  };
+};
+
 declare global {
-  interface Navigator {
-    modelContext?: {
-      registerTool?: (tool: {
-        name: string;
-        description: string;
-        inputSchema: object;
-        execute: (args: any) => Promise<any> | any;
-      }) => void;
-    };
+  interface Document {
+    modelContext?: ModelContext;
   }
+
+  interface Navigator {
+    modelContext?: ModelContext;
+  }
+}
+
+const VALID_SECTIONS = [
+  'astrology',
+  'tarot',
+  'vastu',
+  'tantra',
+  'hoodoo',
+  'demonology',
+  'general',
+] as const;
+
+function validateInput(input: AskQuestionInput) {
+  const name = input.name?.trim();
+  const email = input.email?.trim();
+  const phone = input.phone?.trim();
+  const question = input.question?.trim();
+  const section = input.section?.trim().toLowerCase() || 'general';
+
+  if (!name) {
+    throw new Error('Please provide the seeker’s name.');
+  }
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new Error('Please provide a valid email address.');
+  }
+
+  if (!phone) {
+    throw new Error('Please provide a mobile number.');
+  }
+
+  if (!question || question.length < 10) {
+    throw new Error('Please provide a question containing at least 10 characters.');
+  }
+
+  if (!VALID_SECTIONS.includes(section as (typeof VALID_SECTIONS)[number])) {
+    throw new Error(
+      `Section must be one of: ${VALID_SECTIONS.join(', ')}.`
+    );
+  }
+
+  return {
+    name,
+    email,
+    phone,
+    question,
+    section,
+  };
 }
 
 export function WebMCPProvider() {
   useEffect(() => {
-    if (typeof window !== 'undefined' && navigator.modelContext?.registerTool) {
-      try {
-        // Register agent tool for asking free spiritual guidance questions
-        navigator.modelContext.registerTool({
-          name: 'askQuestion',
-          description: 'Submit a spiritual guidance question to Tattva Sangam',
-          inputSchema: {
-            type: 'object',
-            properties: {
-              name: { type: 'string', description: 'Seeker name' },
-              email: { type: 'string', description: 'Seeker email address' },
-              phone: { type: 'string', description: 'Seeker mobile number' },
-              question: { type: 'string', description: 'The spiritual question or inquiry' },
-              section: { type: 'string', description: 'Category of inquiry (astrology, tarot, vastu, tantra, hoodoo, demonology)' }
-            },
-            required: ['name', 'email', 'question', 'section']
+    /*
+     * document.modelContext is the current WebMCP API.
+     * navigator.modelContext is retained temporarily because some scanners
+     * and early implementations still expose the older location.
+     */
+    const modelContext =
+      document.modelContext ?? navigator.modelContext;
+
+    if (!modelContext?.registerTool) {
+      return;
+    }
+
+    const controller = new AbortController();
+
+    const tool: WebMCPTool = {
+      name: 'submit-spiritual-guidance-question',
+      description:
+        'Submits a question to Tattva Sangam when a visitor wants personal guidance about astrology, tarot, Vastu, Tantra, Hoodoo, Demonology or a general spiritual matter.',
+      inputSchema: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          name: {
+            type: 'string',
+            minLength: 1,
+            description: 'The name of the person requesting guidance.',
           },
-          execute: async (args) => {
-            // Map tool args to API expected fields
-            const apiArgs = {
-              name: args.name,
-              phone: args.phone || '',
-              email: args.email,
-              problem: args.question,
-              section: args.section
-            };
-            const res = await fetch('/api/leads', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(apiArgs)
-            });
-            return await res.json();
-          }
+          email: {
+            type: 'string',
+            format: 'email',
+            description: 'The email address where Tattva Sangam can reply.',
+          },
+          phone: {
+            type: 'string',
+            minLength: 6,
+            description: 'The visitor’s mobile or telephone number.',
+          },
+          question: {
+            type: 'string',
+            minLength: 10,
+            maxLength: 3000,
+            description: 'The question or situation for which guidance is requested.',
+          },
+          section: {
+            type: 'string',
+            enum: [...VALID_SECTIONS],
+            default: 'general',
+            description: 'The guidance category most relevant to the question.',
+          },
+        },
+        required: ['name', 'email', 'phone', 'question'],
+      },
+
+      async execute(rawInput: AskQuestionInput) {
+        const input = validateInput(rawInput);
+
+        const response = await fetch('/api/leads', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: input.name,
+            email: input.email,
+            phone: input.phone,
+            problem: input.question,
+            section: input.section,
+          }),
         });
 
-        // Register agent tool for checking product catalog / sacred objects
-        navigator.modelContext.registerTool({
-          name: 'searchSacredObjects',
-          description: 'Browse sacred objects including yantras, gemstones, and malas available at Tattva Sangam',
-          inputSchema: {
-            type: 'object',
-            properties: {
-              category: { type: 'string', description: 'Optional category filter (Yantra, Gemstone, Rudraksha, Oil)' }
-            }
-          },
-          execute: async (args) => {
-            const url = new URL('/api/products', window.location.origin);
-            if (args.category) {
-              url.searchParams.set('category', args.category);
-            }
-            const res = await fetch(url);
-            return await res.json();
-          }
+        const result = await response.json().catch(() => null);
+
+        if (!response.ok) {
+          const message =
+            result &&
+            typeof result === 'object' &&
+            'error' in result &&
+            typeof result.error === 'string'
+              ? result.error
+              : `The enquiry could not be submitted. Server returned ${response.status}.`;
+
+          throw new Error(message);
+        }
+
+        /*
+         * Make completion visible in the human-facing page.
+         * Do not return private lead data to the agent.
+         */
+        window.dispatchEvent(
+          new CustomEvent('tattva:webmcp-question-submitted', {
+            detail: {
+              section: input.section,
+            },
+          })
+        );
+
+        return {
+          success: true,
+          message:
+            'The question was submitted to Tattva Sangam. The visitor should check their email or phone for a response.',
+          reference:
+            result &&
+            typeof result === 'object' &&
+            'id' in result
+              ? String(result.id)
+              : undefined,
+        };
+      },
+
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+      },
+    };
+
+    try {
+      const registration = modelContext.registerTool(tool, {
+        signal: controller.signal,
+      });
+
+      if (
+        registration &&
+        typeof (registration as Promise<void>).catch === 'function'
+      ) {
+        void (registration as Promise<void>).catch((error) => {
+          console.error('[WebMCP] Tool registration failed:', error);
         });
-      } catch (err) {
-        console.error('WebMCP tool registration error:', err);
       }
+    } catch (error) {
+      console.error('[WebMCP] Tool registration failed:', error);
     }
+
+    return () => {
+      controller.abort();
+    };
   }, []);
 
   return null;

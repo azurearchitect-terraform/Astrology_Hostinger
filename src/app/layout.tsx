@@ -62,46 +62,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              if (typeof window !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
-                try {
-                  navigator.modelContext.registerTool({
-                    name: 'askQuestion',
-                    description: 'Submit a spiritual guidance question to Tattva Sangam',
-                    inputSchema: {
-                      type: 'object',
-                      properties: {
-                        name: { type: 'string', description: 'Seeker name' },
-                        email: { type: 'string', description: 'Seeker email address' },
-                        phone: { type: 'string', description: 'Seeker mobile number' },
-                        question: { type: 'string', description: 'The spiritual question or inquiry' },
-                        section: { type: 'string', description: 'Category of inquiry (astrology, tarot, vastu, tantra, hoodoo, demonology)' }
-                      },
-                      required: ['name', 'email', 'phone', 'question', 'section']
-                    },
-                    execute: async (args) => {
-                      const apiArgs = {
-                        name: args.name,
-                        phone: args.phone || '',
-                        email: args.email,
-                        problem: args.question,
-                        section: args.section
-                      };
-                      const res = await fetch('/api/leads', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(apiArgs)
-                      });
-                      return await res.json();
-                    }
-                  });
-                } catch (e) {}
-              }
-            `
-          }}
-        />
       </head>
       <body className={inter.className + ' bg-ink text-text min-h-screen'}>
         <SessionProviders>

@@ -1,17 +1,23 @@
 {
   "$schema": "https://modelcontextprotocol.io/schema/server-card.json",
   "name": "Tattva Sangam Spiritual Guidance MCP",
-  "description": "MCP server and agent-ready endpoint for Tattva Sangam - offering Astrology, Tarot, Vastu Shastra, Tantra, Hoodoo, and Demonology guidance and sacred objects.",
-  "version": "1.0.0",
+  "description": "Agent endpoint and browser-based WebMCP tools for Tattva Sangam.",
+  "version": "1.0.1",
   "endpoint": "https://tattvasangam.com/api/mcp",
   "transport": {
     "type": "streamable-http",
     "url": "https://tattvasangam.com/api/mcp"
   },
   "capabilities": {
-    "resources": true,
-    "tools": true,
-    "prompts": true
+    "resources": false,
+    "tools": false,
+    "prompts": false
+  },
+  "webmcp": {
+    "url": "https://tattvasangam.com/",
+    "tools": [
+      "submit-spiritual-guidance-question"
+    ]
   },
   "provider": {
     "name": "Tattva Sangam",
