@@ -3,6 +3,7 @@ import { ZodiacWheel } from '@/components/ui/ZodiacWheel';
 import { MoonPhase } from '@/components/ui/MoonPhase';
 import { Container } from '@/components/layout/Container';
 import { DisclaimerStrip } from '@/components/ui/DisclaimerStrip';
+import { ConsultationForm } from '@/components/forms/ConsultationForm';
 
 const PATHS = [
   { label: 'Astrology', href: '/astrology', forLabel: 'Life path & timing', color: 'var(--accent-astrology)' },
@@ -199,21 +200,7 @@ export default function HomePage() {
         {/* Free Consultation Form */}
         <section id="free-question" className="consultation-section" style={{ margin: '80px 0' }}>
           <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 34, fontWeight: 300, marginBottom: 24, color: 'var(--text)', textAlign: 'center' }}>Ask a free question</h2>
-          <div className="consultation-form">
-            <div className="consultation-grid">
-              <input type="text" placeholder="Your name" style={{ width: '100%', padding: 13, borderRadius: 14, border: '1px solid var(--line2)', background: 'rgba(5,6,12,0.55)', color: '#fff', fontSize: 15 }} />
-              <input type="tel" placeholder="Mobile number" style={{ width: '100%', padding: 13, borderRadius: 14, border: '1px solid var(--line2)', background: 'rgba(5,6,12,0.55)', color: '#fff', fontSize: 15 }} />
-            </div>
-            <input type="email" placeholder="Email address" style={{ width: '100%', padding: 13, borderRadius: 14, border: '1px solid var(--line2)', background: 'rgba(5,6,12,0.55)', color: '#fff', fontSize: 15, marginBottom: 20 }} />
-            <textarea placeholder="What would you like to ask?" rows={4} style={{ width: '100%', padding: 13, borderRadius: 14, border: '1px solid var(--line2)', background: 'rgba(5,6,12,0.55)', color: '#fff', fontSize: 15, marginBottom: 16 }} />
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 20 }}>
-              <input type="checkbox" id="consent-18" style={{ width: 'auto', marginTop: 4 }} />
-              <label htmlFor="consent-18" style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.6, cursor: 'pointer' }}>
-                I am 18+ and consent to share my details for a free guidance response.
-              </label>
-            </div>
-            <Link href="/contact" className="btn btn-gold btn-sm" style={{ width: '100%', display: 'block', textAlign: 'center' }}>Send your question</Link>
-          </div>
+          <ConsultationForm />
           <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 12, marginBottom: 40 }}>
             <a href="mailto:contact@tattvasangam.com">contact@tattvasangam.com</a> |
             <a href="tel:+919876543210">+91 98765 43210</a>

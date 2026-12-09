@@ -62,6 +62,37 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              if (typeof window !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+                try {
+                  navigator.modelContext.registerTool({
+                    name: 'askQuestion',
+                    description: 'Submit a spiritual guidance question to Tattva Sangam',
+                    inputSchema: {
+                      type: 'object',
+                      properties: {
+                        name: { type: 'string', description: 'Seeker name' },
+                        email: { type: 'string', description: 'Seeker email address' },
+                        question: { type: 'string', description: 'The spiritual question' }
+                      },
+                      required: ['name', 'email', 'question']
+                    },
+                    execute: async (args) => {
+                      const res = await fetch('/api/leads', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(args)
+                      });
+                      return await res.json();
+                    }
+                  });
+                } catch (e) {}
+              }
+            `
+          }}
+        />
       </head>
       <body className={inter.className + ' bg-ink text-text min-h-screen'}>
         <SessionProviders>
