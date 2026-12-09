@@ -4,6 +4,7 @@ import './globals.css';
 import { AppProvider } from '@/lib/AppContext';
 import { PageShell } from '@/components/layout/PageShell';
 import { SessionProviders } from '@/components/providers/SessionProvider';
+import { WebMCPProvider } from '@/components/providers/WebMCPProvider';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={inter.className + ' bg-ink text-text min-h-screen'}>
         <SessionProviders>
           <AppProvider>
+            <WebMCPProvider />
             <PageShell>{children}</PageShell>
           </AppProvider>
         </SessionProviders>
